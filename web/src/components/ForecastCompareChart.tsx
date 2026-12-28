@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { COPY, type Lang } from "../content/i18n";
 import type { OverlayPoint } from "../types";
 
 interface ForecastCompareChartProps {
   points: OverlayPoint[];
+  lang: Lang;
   visible: {
     framework: boolean;
     custom: boolean;
@@ -12,13 +14,15 @@ interface ForecastCompareChartProps {
   };
 }
 
-export function ForecastCompareChart({ points, visible }: ForecastCompareChartProps) {
+export function ForecastCompareChart({ points, lang, visible }: ForecastCompareChartProps) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
   if (points.length === 0) {
     return (
       <div className="h-[320px] flex items-center justify-center text-[13px] text-[#85858b]">
-        Data sampel prediksi tidak tersedia untuk pilihan ini
+        {lang === "id"
+          ? "Data sampel prediksi tidak tersedia untuk pilihan ini"
+          : "No forecast sample available for this selection"}
       </div>
     );
   }
@@ -109,7 +113,8 @@ export function ForecastCompareChart({ points, visible }: ForecastCompareChartPr
         </span>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <span className="text-[#a1a1a6]">
-            Aktual <strong className="text-[#ededed] font-medium">{activePt.actual.toFixed(1)}</strong>
+            {COPY[lang].tech.actualLabel}{" "}
+            <strong className="text-[#ededed] font-medium">{activePt.actual.toFixed(1)}</strong>
           </span>
           {visible.framework && activePt.framework !== undefined && (
             <span className="text-[#5ea3c9]">Framework {activePt.framework.toFixed(1)}</span>
@@ -132,7 +137,11 @@ export function ForecastCompareChart({ points, visible }: ForecastCompareChartPr
         viewBox={`0 0 ${width} ${height}`}
         className="w-full h-auto block select-none"
         role="img"
-        aria-label="Perbandingan kecepatan aktual terhadap Framework, Custom, dan Hybrid"
+        aria-label={
+          lang === "id"
+            ? "Perbandingan kecepatan aktual terhadap Framework, Custom, dan Hybrid"
+            : "Actual observed speed versus Framework, Custom, and Hybrid predictions"
+        }
       >
         {yTicks.map((tick, i) => {
           const y = yScale(tick);

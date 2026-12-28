@@ -5,7 +5,7 @@
   --bg-card: #19191b;
   --bg-raised: #232325;
   --hairline: rgba(237, 237, 237, 0.08);
-  --hairline-strong: rgba(237, 237, 237, 0.14);
+  --hairline-strong: rgba(237, 237, 237, 0.15);
   --text-primary: #ededed;
   --text-secondary: #a1a1a6;
   --text-muted: #85858b;
@@ -58,10 +58,11 @@
   outline-offset: 2px;
 }
 
-@keyframes pageEnter {
+/* Motion graphics keyframes — transform & opacity only, single ease-out curve */
+@keyframes slideEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -69,6 +70,93 @@
   }
 }
 
-.page-enter {
-  animation: pageEnter 360ms var(--ease-out) both;
+.slide-enter {
+  animation: slideEnter 360ms var(--ease-out) both;
+}
+
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.6s linear infinite;
+}
+
+@keyframes drawCurve {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-curve {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawCurve 1100ms var(--ease-out) forwards;
+}
+
+@keyframes lanePulse {
+  0% {
+    transform: translateX(-20%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+.lane-pulse {
+  animation: lanePulse 3.6s linear infinite;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-grow {
+  transform-origin: left center;
+  animation: barGrow 700ms var(--ease-out) both;
+}
+
+/* Isometric 3D Road Deck */
+.road-deck-stage {
+  perspective: 960px;
+}
+
+.road-deck-plane {
+  transform: rotateX(48deg) rotateZ(-20deg);
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-flow,
+  .animate-draw-curve,
+  .lane-pulse,
+  .bar-grow,
+  .slide-enter {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

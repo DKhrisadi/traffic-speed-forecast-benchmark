@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { Lang } from "../content/i18n";
 import { MODEL_META, type RunEntry } from "../types";
 
 interface HorizonBenchmarkChartProps {
@@ -6,6 +7,7 @@ interface HorizonBenchmarkChartProps {
   metric: "mae" | "rmse" | "wape";
   selectedKey: string | null;
   onSelectKey: (key: string | null) => void;
+  lang: Lang;
 }
 
 function smoothPath(points: { x: number; y: number }[]): string {
@@ -26,8 +28,10 @@ export function HorizonBenchmarkChart({
   metric,
   selectedKey,
   onSelectKey,
+  lang,
 }: HorizonBenchmarkChartProps) {
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const minUnit = lang === "id" ? "mnt" : "m";
 
   const { horizons, series, yMin, yMax } = useMemo(() => {
     const hSet = new Set<number>();
@@ -89,7 +93,11 @@ export function HorizonBenchmarkChart({
         viewBox={`0 0 ${width} ${height}`}
         className="w-full h-auto block select-none"
         role="img"
-        aria-label="Grafik perbandingan error lintas horizon prediksi"
+        aria-label={
+          lang === "id"
+            ? "Grafik perbandingan error lintas horizon prediksi"
+            : "Multi-horizon forecast error comparison chart"
+        }
       >
         {yTicks.map((tick, idx) => {
           const y = yScale(tick);
@@ -138,7 +146,7 @@ export function HorizonBenchmarkChart({
                 fontSize="11"
                 fontFamily="IBM Plex Mono, monospace"
               >
-                +{h * 5} mnt
+                +{h * 5} {minUnit}
               </text>
             </g>
           );
@@ -208,7 +216,7 @@ export function HorizonBenchmarkChart({
       {/* Interactive legend with exact horizon readout */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-[rgba(237,237,237,0.08)]">
         <span className="font-mono text-[11px] text-[#85858b]">
-          Horizon +{activeStep * 5} mnt:
+          Horizon +{activeStep * 5} {minUnit}:
         </span>
         {series.map(({ run, meta }) => {
           const val = run.metrics_by_horizon?.[String(activeStep)]?.[metric];
