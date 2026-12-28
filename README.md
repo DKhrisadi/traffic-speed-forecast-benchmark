@@ -24,20 +24,24 @@ FlowCast strictly enforces Phase 0 legal/reuse gates (zero unauthorized scraping
 
 Evaluated on **48,384 real 5-minute speed observations** (12 Bay Area sensors × 14 days, chronological `70% / 15% / 15%` split, 12 rolling test origins across horizons `15, 30, 60, 120` minutes, `seed = 42`):
 
-| Group | Model | MAE (km/h) | RMSE (km/h) | WAPE | MASE | 80% Cov | Train (s) | p95 Inf (ms) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **hybrid** | `validation_weighted_ensemble` | **3.443** | **7.709** | **0.0342** | **2.586** | — | 2.689 | 299.7 |
-| **custom** | `lightgbm_global` | 3.580 | 7.948 | 0.0356 | 2.689 | 0.755 | 2.680 | 185.4 |
-| **baseline** | `historical_mean` | 4.007 | 8.107 | 0.0398 | 3.010 | — | 0.028 | 61.8 |
-| **baseline** | `persistence` | 5.052 | 13.012 | 0.0502 | 3.795 | — | <0.001 | 70.2 |
-| **framework** | `statsforecast_auto_theta` | 5.442 | 13.160 | 0.0541 | 4.087 | **0.911** | 0.005 | 735.8 |
-| **hybrid** | `hybrid_residual_historical_mean` | 6.642 | 13.004 | 0.0660 | 4.989 | — | 1.722 | 145.7 |
-| **baseline** | `seasonal_naive_288` | 7.666 | 16.427 | 0.0762 | 5.758 | — | 0.004 | 88.6 |
+| Approach | Model | MAE (km/h) | RMSE (km/h) | WAPE | 80% Cov | Train (s) | p95 Inf (ms) | vs Framework |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **Hybrid (Fusion)** | `hybrid_framework_custom_fusion` | **3.576** | **7.935** | **3.55%** | — | 2.632 | 467.1 | **-1.87 km/h** (`p < 0.001`) |
+| **Custom** | `lightgbm_global` | 3.580 | 7.948 | 3.56% | 75.5% | 2.653 | **186.0** | **-1.86 km/h** (`p < 0.001`) |
+| **Baseline** | `historical_mean` | 4.007 | 8.107 | 3.98% | — | 0.047 | 61.3 | Reference |
+| **Baseline** | `persistence` | 5.052 | 13.012 | 5.02% | — | <0.001 | 70.9 | Reference |
+| **Framework** | `statsforecast_auto_theta` | 5.442 | 13.160 | 5.41% | **91.1%** | 0.004 | 763.4 | Base |
+| **Hybrid (Residual)** | `hybrid_framework_custom_residual` | 5.832 | 12.970 | 5.79% | — | 2.873 | 247.1 | +0.39 km/h (overfit) |
 
 Key empirical takeaways:
-- A validation-weighted simplex ensemble combining `historical_mean`, `persistence`, and `lightgbm_global` achieved the lowest point error (`3.443 km/h` MAE), closely followed by standalone custom `lightgbm_global` (`3.580 km/h`).
-- Simple `historical_mean` (`4.007 km/h`, `0.028 s` train) outperformed more complex models on speed/accuracy ratio, while `statsforecast_auto_theta` produced the widest, highest-coverage 80% prediction intervals (`91.1%`).
-- Out-of-fold residual correction (`6.642 km/h`) demonstrated real overfitting when early expanding folds lacked full weekend coverage — matching the blueprint's hypothesis that hybrid complexity does not automatically win.
+- **Hybrid Fusion (Framework + Custom)** achieved the lowest point error (`3.576 km/h` MAE, `-34.3%` vs Framework alone), with validation-optimized weights assigning `98.6%` to Custom and `1.4%` to Framework.
+- **Custom (`lightgbm_global`)** delivered nearly identical accuracy (`3.580 km/h`) at **2.5× lower inference latency** (`186 ms` vs `467 ms`).
+- **Framework (`statsforecast_auto_theta`)** required near-zero setup and achieved the most conservative 80% prediction interval coverage (`91.1%`).
+- **Hybrid Residual (`Framework + Custom OOF Residual Corrector`)** slightly reduced RMSE (`13.16 → 12.97`) but increased MAE (`5.832 km/h`), proving empirically that how a custom model is embedded into a framework matters.
+
+### GitHub Pages Static Dashboard
+
+The benchmark showcase under `web/` builds into a **100% static site** (no backend server required) using exported real results in `web/src/data/benchmarkData.json` and fixed Indonesian narratives in `web/src/content/narratives.ts`. Pushing to `main` triggers `.github/workflows/deploy-pages.yml` automatically once GitHub Pages is set to **GitHub Actions** in repository settings.
 
 ---
 

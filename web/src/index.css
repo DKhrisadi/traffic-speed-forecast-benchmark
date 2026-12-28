@@ -1,8 +1,6 @@
 @import "tailwindcss";
-@import "leaflet/dist/leaflet.css";
 
 :root {
-  --bg-sidebar: #0f0f10;
   --bg-page: #141415;
   --bg-card: #19191b;
   --bg-raised: #232325;
@@ -11,14 +9,21 @@
   --text-primary: #ededed;
   --text-secondary: #a1a1a6;
   --text-muted: #85858b;
-  --accent: #e5a024;
-  --accent-soft: rgba(229, 160, 36, 0.14);
+  --accent-hybrid: #e5a024;
+  --accent-custom: #ededed;
+  --accent-framework: #5ea3c9;
+  --accent-residual: #d47276;
   --positive: #4cc38a;
   --negative: #e5484d;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
   html,
   body {
     font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -38,28 +43,22 @@
   font-variant-numeric: tabular-nums;
 }
 
-.nav-item-active {
-  background: linear-gradient(180deg, #27272a 0%, #1e1e20 100%);
-  border: 1px solid rgba(237, 237, 237, 0.11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-}
-
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--hairline);
 }
 
-.surface-raised {
-  background-color: var(--bg-raised);
-  border: 1px solid var(--hairline);
+.surface-inset {
+  background-color: #141415;
+  border: 1px solid rgba(237, 237, 237, 0.07);
 }
 
 .focus-ring:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-hybrid);
   outline-offset: 2px;
 }
 
-@keyframes viewEnter {
+@keyframes pageEnter {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -70,49 +69,6 @@
   }
 }
 
-.view-enter {
-  animation: viewEnter 320ms var(--ease-out) both;
-}
-
-/* Quiet dark cartographic Leaflet chrome */
-.leaflet-container {
-  background: #111113 !important;
-  font-family: "IBM Plex Sans", sans-serif !important;
-}
-
-.leaflet-tile-pane {
-  filter: grayscale(100%) invert(100%) brightness(0.66) contrast(1.12);
-}
-
-.leaflet-control-attribution {
-  background: rgba(15, 15, 16, 0.85) !important;
-  color: #85858b !important;
-  font-family: "IBM Plex Mono", monospace !important;
-  font-size: 10px !important;
-  border-top-left-radius: 6px;
-}
-
-.leaflet-control-attribution a {
-  color: #a1a1a6 !important;
-}
-
-.leaflet-control-zoom a {
-  background-color: #19191b !important;
-  color: #ededed !important;
-  border-color: rgba(237, 237, 237, 0.1) !important;
-}
-
-.leaflet-control-zoom a:hover {
-  background-color: #232325 !important;
-}
-
-.leaflet-tooltip {
-  background-color: #19191b !important;
-  color: #ededed !important;
-  border: 1px solid rgba(237, 237, 237, 0.14) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-  font-family: "IBM Plex Mono", monospace !important;
-  font-size: 11px !important;
-  padding: 6px 10px !important;
+.page-enter {
+  animation: pageEnter 360ms var(--ease-out) both;
 }

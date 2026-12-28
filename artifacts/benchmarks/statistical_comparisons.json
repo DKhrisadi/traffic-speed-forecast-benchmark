@@ -1,86 +1,118 @@
-[
-  {
-    "baseline_id": "pems_bay_baseline_persistence_20261228T094638Z_f2fe8b",
-    "candidate_id": "pems_bay_baseline_historical_mean_20261228T094639Z_89a982",
-    "n_pairs": 576,
-    "bootstrap_mae_diff_cand_minus_base": {
-      "mean_mae_diff": -1.0451321026660954,
-      "ci_low": -2.219427562791776,
-      "ci_high": -0.0931716776995053
+{
+  "vs_persistence": [
+    {
+      "baseline_id": "pems_bay_baseline_persistence_20261228T101717Z_11763c",
+      "candidate_id": "pems_bay_baseline_historical_mean_20261228T101718Z_63f037",
+      "n_pairs": 576,
+      "bootstrap_mae_diff_cand_minus_base": {
+        "mean_mae_diff": -1.0451321026660954,
+        "ci_low": -2.219427562791776,
+        "ci_high": -0.0931716776995053
+      },
+      "diebold_mariano": {
+        "dm_stat": -2.329002190468569,
+        "p_value": 0.020204511355608
+      }
     },
-    "diebold_mariano": {
-      "dm_stat": -2.329002190468569,
-      "p_value": 0.020204511355608
-    }
-  },
-  {
-    "baseline_id": "pems_bay_baseline_persistence_20261228T094638Z_f2fe8b",
-    "candidate_id": "pems_bay_baseline_seasonal_naive_20261228T094640Z_6a4d49",
-    "n_pairs": 576,
-    "bootstrap_mae_diff_cand_minus_base": {
-      "mean_mae_diff": 2.6143393020833345,
-      "ci_low": 0.528979720225695,
-      "ci_high": 4.893224812934028
+    {
+      "baseline_id": "pems_bay_baseline_persistence_20261228T101717Z_11763c",
+      "candidate_id": "pems_bay_framework_statsforecast_20261228T101722Z_343c32",
+      "n_pairs": 576,
+      "bootstrap_mae_diff_cand_minus_base": {
+        "mean_mae_diff": 0.3897188086791727,
+        "ci_low": 0.27407641353344614,
+        "ci_high": 0.49778276495411006
+      },
+      "diebold_mariano": {
+        "dm_stat": 7.497896385905958,
+        "p_value": 2.469044134447716e-13
+      }
     },
-    "diebold_mariano": {
-      "dm_stat": 3.5241859258626476,
-      "p_value": 0.0004585768120967235
-    }
-  },
-  {
-    "baseline_id": "pems_bay_baseline_persistence_20261228T094638Z_f2fe8b",
-    "candidate_id": "pems_bay_framework_statsforecast_20261228T094644Z_f97aad",
-    "n_pairs": 576,
-    "bootstrap_mae_diff_cand_minus_base": {
-      "mean_mae_diff": 0.3897188086791727,
-      "ci_low": 0.27407641353344614,
-      "ci_high": 0.49778276495411006
+    {
+      "baseline_id": "pems_bay_baseline_persistence_20261228T101717Z_11763c",
+      "candidate_id": "pems_bay_custom_lightgbm_20261228T101727Z_2fbdcb",
+      "n_pairs": 576,
+      "bootstrap_mae_diff_cand_minus_base": {
+        "mean_mae_diff": -1.4714139296777928,
+        "ci_low": -2.5712296244916635,
+        "ci_high": -0.6038538658561536
+      },
+      "diebold_mariano": {
+        "dm_stat": -3.5763542250526785,
+        "p_value": 0.00037775060263097745
+      }
     },
-    "diebold_mariano": {
-      "dm_stat": 7.497896385905958,
-      "p_value": 2.469044134447716e-13
-    }
-  },
-  {
-    "baseline_id": "pems_bay_baseline_persistence_20261228T094638Z_f2fe8b",
-    "candidate_id": "pems_bay_custom_lightgbm_20261228T094649Z_df30f4",
-    "n_pairs": 576,
-    "bootstrap_mae_diff_cand_minus_base": {
-      "mean_mae_diff": -1.4714139296777928,
-      "ci_low": -2.5712296244916635,
-      "ci_high": -0.6038538658561536
+    {
+      "baseline_id": "pems_bay_baseline_persistence_20261228T101717Z_11763c",
+      "candidate_id": "pems_bay_hybrid_fw_custom_residual_20261228T101732Z_22ea39",
+      "n_pairs": 576,
+      "bootstrap_mae_diff_cand_minus_base": {
+        "mean_mae_diff": 0.7804826179025331,
+        "ci_low": 0.45266368108742755,
+        "ci_high": 1.1432557104251262
+      },
+      "diebold_mariano": {
+        "dm_stat": 6.746584331546841,
+        "p_value": 3.699247399002103e-11
+      }
     },
-    "diebold_mariano": {
-      "dm_stat": -3.5763542250526785,
-      "p_value": 0.00037775060263097745
+    {
+      "baseline_id": "pems_bay_baseline_persistence_20261228T101717Z_11763c",
+      "candidate_id": "pems_bay_hybrid_fw_custom_fusion_20261228T101744Z_09dc4b",
+      "n_pairs": 576,
+      "bootstrap_mae_diff_cand_minus_base": {
+        "mean_mae_diff": -1.476311904796697,
+        "ci_low": -2.5747710060788855,
+        "ci_high": -0.6039533083998945
+      },
+      "diebold_mariano": {
+        "dm_stat": -3.6071572123871283,
+        "p_value": 0.00033650929263706223
+      }
     }
-  },
-  {
-    "baseline_id": "pems_bay_baseline_persistence_20261228T094638Z_f2fe8b",
-    "candidate_id": "pems_bay_hybrid_residual_20261228T094652Z_20bbf6",
-    "n_pairs": 576,
-    "bootstrap_mae_diff_cand_minus_base": {
-      "mean_mae_diff": 1.5898946875134914,
-      "ci_low": 0.6674246534926174,
-      "ci_high": 2.671251509890703
+  ],
+  "vs_framework": [
+    {
+      "baseline_id": "pems_bay_framework_statsforecast_20261228T101722Z_343c32",
+      "candidate_id": "pems_bay_custom_lightgbm_20261228T101727Z_2fbdcb",
+      "n_pairs": 576,
+      "bootstrap_mae_diff_cand_minus_base": {
+        "mean_mae_diff": -1.8611327383569656,
+        "ci_low": -2.9518373266886178,
+        "ci_high": -1.0024575477856932
+      },
+      "diebold_mariano": {
+        "dm_stat": -4.498430234420318,
+        "p_value": 8.286064281169219e-06
+      }
     },
-    "diebold_mariano": {
-      "dm_stat": 4.6000656072277755,
-      "p_value": 5.199039309100556e-06
-    }
-  },
-  {
-    "baseline_id": "pems_bay_baseline_persistence_20261228T094638Z_f2fe8b",
-    "candidate_id": "pems_bay_hybrid_val_ensemble_20261228T094701Z_264ee2",
-    "n_pairs": 576,
-    "bootstrap_mae_diff_cand_minus_base": {
-      "mean_mae_diff": -1.6085650830377767,
-      "ci_low": -2.7717090533321374,
-      "ci_high": -0.7171674949578327
+    {
+      "baseline_id": "pems_bay_framework_statsforecast_20261228T101722Z_343c32",
+      "candidate_id": "pems_bay_hybrid_fw_custom_residual_20261228T101732Z_22ea39",
+      "n_pairs": 576,
+      "bootstrap_mae_diff_cand_minus_base": {
+        "mean_mae_diff": 0.3907638092233604,
+        "ci_low": 0.07545122059497064,
+        "ci_high": 0.7594473919631362
+      },
+      "diebold_mariano": {
+        "dm_stat": 3.454635729785316,
+        "p_value": 0.0005916421174757332
+      }
     },
-    "diebold_mariano": {
-      "dm_stat": -3.9680946168266855,
-      "p_value": 8.161234982040763e-05
+    {
+      "baseline_id": "pems_bay_framework_statsforecast_20261228T101722Z_343c32",
+      "candidate_id": "pems_bay_hybrid_fw_custom_fusion_20261228T101744Z_09dc4b",
+      "n_pairs": 576,
+      "bootstrap_mae_diff_cand_minus_base": {
+        "mean_mae_diff": -1.8660307134758694,
+        "ci_low": -2.9524008969843742,
+        "ci_high": -1.0059758829553624
+      },
+      "diebold_mariano": {
+        "dm_stat": -4.53454448333284,
+        "p_value": 7.028480117187609e-06
+      }
     }
-  }
-]
+  ]
+}
