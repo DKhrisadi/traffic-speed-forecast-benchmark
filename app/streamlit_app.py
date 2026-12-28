@@ -21,6 +21,7 @@ from flowcast.visualization import (
     build_forecast_fan_chart,
     build_horizon_benchmark_chart,
     build_spatial_scatter_map,
+    format_model_label,
 )
 
 st.set_page_config(
@@ -54,6 +55,10 @@ html, body, [class*="css"] {
 }
 
 [data-testid="stAppViewContainer"] {
+  background-color: var(--bg-page);
+}
+
+[data-testid="stHeader"] {
   background-color: var(--bg-page);
 }
 
@@ -291,29 +296,28 @@ def main() -> None:
             st.info("No experiment runs recorded yet.")
             return
 
-        metric = st.radio("Error metric", ["mae", "rmse", "wape"], horizontal=True)
-        col_chart, col_table = st.columns([2, 1])
-        with col_chart:
-            st.plotly_chart(
-                build_horizon_benchmark_chart(runs, metric=metric), use_container_width=True
-            )
-        with col_table:
-            rows = [
-                {
-                    "Group": r.get("model_group"),
-                    "Model": r.get("model_name"),
-                    "MAE (km/h)": round(float(r.get("overall_metrics", {}).get("mae", 0.0)), 3),
-                    "RMSE (km/h)": round(float(r.get("overall_metrics", {}).get("rmse", 0.0)), 3),
-                    "Train (s)": r.get("operational", {}).get("train_duration_seconds"),
-                    "p95 (ms)": r.get("operational", {}).get("infer_p95_ms"),
-                }
-                for r in runs
-            ]
-            st.dataframe(
-                pd.DataFrame(rows).sort_values("MAE (km/h)"),
-                hide_index=True,
-                use_container_width=True,
-            )
+        metric_choice = st.radio("Error metric", ["MAE", "RMSE", "WAPE"], horizontal=True)
+        st.plotly_chart(
+            build_horizon_benchmark_chart(runs, metric=metric_choice.lower()),
+            use_container_width=True,
+        )
+        rows = [
+            {
+                "Group": str(r.get("model_group", "")).capitalize(),
+                "Model": format_model_label(str(r.get("model_name") or r.get("model_family"))),
+                "MAE (km/h)": round(float(r.get("overall_metrics", {}).get("mae", 0.0)), 3),
+                "RMSE (km/h)": round(float(r.get("overall_metrics", {}).get("rmse", 0.0)), 3),
+                "WAPE": round(float(r.get("overall_metrics", {}).get("wape", 0.0)), 4),
+                "Train (s)": r.get("operational", {}).get("train_duration_seconds"),
+                "p95 latency (ms)": r.get("operational", {}).get("infer_p95_ms"),
+            }
+            for r in runs
+        ]
+        st.dataframe(
+            pd.DataFrame(rows).sort_values("MAE (km/h)"),
+            hide_index=True,
+            use_container_width=True,
+        )
 
     elif page == "Spatial analysis":
         st.title("Spatial analysis")

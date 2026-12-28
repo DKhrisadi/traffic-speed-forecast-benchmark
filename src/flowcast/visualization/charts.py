@@ -32,13 +32,28 @@ BASE_LAYOUT: dict[str, object] = {
     },
     "legend": {
         "orientation": "h",
-        "yanchor": "bottom",
-        "y": 1.02,
+        "yanchor": "top",
+        "y": -0.22,
         "xanchor": "left",
         "x": 0.0,
         "font": {"size": 12, "color": TEXT_SECONDARY},
     },
 }
+
+_SHORT_MODEL_LABELS: dict[str, str] = {
+    "hybrid_ensemble_historical_mean_persistence": "Hybrid ensemble",
+    "lightgbm_global": "LightGBM global",
+    "historical_mean": "Historical mean",
+    "persistence": "Persistence",
+    "statsforecast_auto_theta": "StatsForecast AutoTheta",
+    "hybrid_residual_historical_mean": "Hybrid residual",
+    "seasonal_naive_288": "Seasonal naive (24h)",
+}
+
+
+def format_model_label(raw_name: str) -> str:
+    """Return a compact human-readable model label for charts and tables."""
+    return _SHORT_MODEL_LABELS.get(raw_name, raw_name.replace("_", " "))
 
 
 def build_forecast_fan_chart(
@@ -133,7 +148,8 @@ def build_horizon_benchmark_chart(runs: list[dict[str, object]], metric: str = "
         x_mins = [h * 5 for h in horizons]
         is_best = idx == 0
         color = ACCENT_COBALT if is_best else NEUTRAL_SERIES[(idx - 1) % len(NEUTRAL_SERIES)]
-        label = f"{run.get('model_group', '')}: {run.get('model_name', run.get('model_family'))}"
+        raw_name = str(run.get("model_name") or run.get("model_family") or "model")
+        label = format_model_label(raw_name)
         fig.add_trace(
             go.Scatter(
                 x=x_mins,
@@ -147,7 +163,7 @@ def build_horizon_benchmark_chart(runs: list[dict[str, object]], metric: str = "
 
     fig.update_layout(
         **BASE_LAYOUT,
-        height=330,
+        height=380,
         xaxis={
             "title": "Forecast horizon (minutes)",
             "gridcolor": GRID_HAIRLINE,
@@ -159,6 +175,7 @@ def build_horizon_benchmark_chart(runs: list[dict[str, object]], metric: str = "
             "tickfont": {"family": "IBM Plex Mono, monospace", "size": 11, "color": TEXT_MUTED},
         },
     )
+    fig.update_layout(margin={"l": 52, "r": 24, "t": 20, "b": 84})
     return fig
 
 
