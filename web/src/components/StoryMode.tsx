@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, RotateCcw, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { COPY, type Lang } from "../content/i18n";
 import type { StaticBenchmarkBundle } from "../types";
@@ -54,13 +54,13 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
   }, [goNext, goPrev]);
 
   return (
-    <div className="max-w-[920px] mx-auto px-5 sm:px-6 pt-4 pb-6 min-h-[calc(100vh-56px)] flex flex-col justify-between gap-4">
-      {/* Top Spotify Wrapped-style segmented chapter bar */}
+    <div className="max-w-[900px] mx-auto px-5 sm:px-6 pt-5 pb-7 min-h-[calc(100vh-56px)] flex flex-col justify-between gap-5">
+      {/* Quiet segmented editorial progress rail */}
       <div className="space-y-2">
         <div
           className="grid grid-cols-8 gap-1.5"
           role="tablist"
-          aria-label={lang === "id" ? "Navigasi bab cerita" : "Story chapter navigation"}
+          aria-label={lang === "id" ? "Navigasi bagian" : "Section navigation"}
         >
           {Array.from({ length: TOTAL_SLIDES }).map((_, idx) => {
             const active = idx === slide;
@@ -73,15 +73,15 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
                 aria-selected={active}
                 aria-label={`Slide ${idx + 1}`}
                 onClick={() => setSlide(idx)}
-                className="focus-ring py-1.5 rounded-md group cursor-pointer"
+                className="focus-ring py-1.5 rounded group cursor-pointer"
               >
                 <span
-                  className={`block h-1 rounded-full transition-all duration-200 ${
+                  className={`block h-[3px] rounded-full transition-colors duration-200 ${
                     active
-                      ? "bg-[#e5a024]"
+                      ? "bg-[#b84314]"
                       : visited
-                        ? "bg-[#ededed]/55 group-hover:bg-[#ededed]/80"
-                        : "bg-[rgba(237,237,237,0.14)] group-hover:bg-[rgba(237,237,237,0.3)]"
+                        ? "bg-[#1f1b16]/45 group-hover:bg-[#1f1b16]/75"
+                        : "bg-[rgba(31,27,22,0.12)] group-hover:bg-[rgba(31,27,22,0.28)]"
                   }`}
                 />
               </button>
@@ -89,31 +89,34 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
           })}
         </div>
 
-        <div className="flex items-center justify-between text-[12px] font-mono text-[#85858b] tabular-nums">
-          <span>
-            {slide + 1} {copy.nav.slideOf} {TOTAL_SLIDES}
+        <div className="flex items-center justify-between text-[12px] text-[#7b7266]">
+          <span className="font-mono tabular-nums">
+            {slide + 1} / {TOTAL_SLIDES}
           </span>
           <button
             type="button"
             onClick={onEnterTechnical}
-            className="focus-ring text-[#a1a1a6] hover:text-[#ededed] transition-colors duration-150 cursor-pointer"
+            className="focus-ring text-[#5e554a] hover:text-[#1f1b16] transition-colors duration-150 cursor-pointer"
           >
             {copy.nav.skipToTech} →
           </button>
         </div>
       </div>
 
-      {/* Main Animated Slide Stage */}
-      <div key={`${lang}-${slide}`} className="slide-enter flex-1 flex flex-col justify-center py-2">
+      {/* Main Slide Canvas */}
+      <div key={`${lang}-${slide}`} className="slide-enter flex-1 flex flex-col justify-center py-1">
         {slide === 0 && (
           <section className="space-y-5">
-            <div className="space-y-2.5 max-w-[700px]">
-              <div className="font-mono text-[12px] text-[#e5a024]">{s.slide1.kicker}</div>
-              <h1 className="text-[30px] sm:text-[40px] leading-[1.08] font-medium tracking-[-0.025em] text-[#ededed]">
+            <div className="space-y-3 max-w-[820px]">
+              <h1 className="font-display text-[32px] sm:text-[42px] leading-[1.08] font-medium tracking-[-0.02em] text-[#1f1b16]">
                 {s.slide1.headline}
               </h1>
-              <p className="text-[15px] leading-[1.6] text-[#c2c2c7]">{s.slide1.analogy}</p>
-              <p className="text-[13.5px] leading-[1.55] text-[#85858b]">{s.slide1.point}</p>
+              <p className="text-[15.5px] leading-[1.68] text-[#1f1b16]/85 max-w-[720px]">
+                {s.slide1.analogy}
+              </p>
+              <p className="text-[14px] leading-[1.65] text-[#5e554a] max-w-[720px]">
+                {s.slide1.point}
+              </p>
             </div>
             <RoadTelemetryDeck lanes={s.slide1.lanes} />
           </section>
@@ -121,15 +124,14 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
 
         {slide === 1 && (
           <section className="space-y-6">
-            <div className="space-y-2.5 max-w-[720px]">
-              <div className="font-mono text-[12px] text-[#e5a024]">{s.slide2.kicker}</div>
-              <h2 className="text-[28px] sm:text-[38px] leading-[1.1] font-medium tracking-[-0.02em] text-[#ededed]">
+            <div className="space-y-2.5 max-w-[740px]">
+              <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.1] font-medium tracking-[-0.02em] text-[#1f1b16]">
                 {s.slide2.headline}
               </h2>
-              <p className="text-[15px] leading-[1.65] text-[#c2c2c7]">{s.slide2.analogy}</p>
+              <p className="text-[15px] leading-[1.68] text-[#5e554a]">{s.slide2.analogy}</p>
             </div>
             <DataScaleVisual data={data} lang={lang} />
-            <p className="text-[12.5px] leading-[1.6] text-[#85858b] border-l-2 border-l-[rgba(237,237,237,0.2)] pl-3.5 max-w-[76ch]">
+            <p className="text-[13px] leading-[1.65] text-[#7b7266] border-l-2 border-[rgba(31,27,22,0.2)] pl-4 max-w-[76ch]">
               {s.slide2.honestyNote}
             </p>
           </section>
@@ -137,52 +139,41 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
 
         {slide === 2 && (
           <section className="space-y-6">
-            <div className="space-y-2.5 max-w-[720px]">
-              <div className="font-mono text-[12px] text-[#e5a024]">{s.slide3.kicker}</div>
-              <h2 className="text-[28px] sm:text-[38px] leading-[1.1] font-medium tracking-[-0.02em] text-[#ededed]">
+            <div className="space-y-2.5 max-w-[740px]">
+              <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.1] font-medium tracking-[-0.02em] text-[#1f1b16]">
                 {s.slide3.headline}
               </h2>
-              <p className="text-[15px] leading-[1.65] text-[#c2c2c7]">{s.slide3.analogy}</p>
+              <p className="text-[15px] leading-[1.68] text-[#5e554a]">{s.slide3.analogy}</p>
             </div>
             <ChronologicalSplitVisual data={data} lang={lang} />
           </section>
         )}
 
         {slide === 3 && (
-          <section className="space-y-5">
-            <div className="space-y-2.5 max-w-[720px]">
-              <div className="font-mono text-[12px] text-[#e5a024]">{s.slide4.kicker}</div>
-              <h2 className="text-[28px] sm:text-[38px] leading-[1.1] font-medium tracking-[-0.02em] text-[#ededed]">
+          <section className="space-y-6">
+            <div className="space-y-2.5 max-w-[740px]">
+              <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.1] font-medium tracking-[-0.02em] text-[#1f1b16]">
                 {s.slide4.headline}
               </h2>
-              <p className="text-[15px] leading-[1.65] text-[#c2c2c7]">{s.slide4.analogy}</p>
+              <p className="text-[15px] leading-[1.68] text-[#5e554a]">{s.slide4.analogy}</p>
             </div>
 
             <ThreeTrackFlowVisual lang={lang} />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {/* Clean open 3-column editorial breakdown — zero boxed cards */}
+            <div className="border-t border-[rgba(31,27,22,0.14)] pt-5 grid grid-cols-1 md:grid-cols-3 gap-6">
               {s.slide4.tracks.map((track) => {
-                const borderAccent =
+                const nameColor =
                   track.key === "hybrid"
-                    ? "border-t-[#e5a024]"
+                    ? "text-[#b84314]"
                     : track.key === "framework"
-                      ? "border-t-[#5ea3c9]"
-                      : "border-t-[#ededed]";
-                const badgeColor =
-                  track.key === "hybrid"
-                    ? "text-[#e5a024]"
-                    : track.key === "framework"
-                      ? "text-[#5ea3c9]"
-                      : "text-[#ededed]";
-
+                      ? "text-[#1b5e8a]"
+                      : "text-[#1f1b16]";
                 return (
-                  <div
-                    key={track.key}
-                    className={`surface-card rounded-2xl p-4 border-t-2 ${borderAccent} space-y-2`}
-                  >
-                    <div className={`font-mono text-[12px] ${badgeColor}`}>{track.name}</div>
-                    <div className="text-[14px] font-medium text-[#ededed]">{track.metaphor}</div>
-                    <p className="text-[13px] leading-[1.58] text-[#a1a1a6]">{track.detail}</p>
+                  <div key={track.key} className="space-y-1.5">
+                    <div className={`text-[13.5px] font-semibold ${nameColor}`}>{track.name}</div>
+                    <div className="text-[13px] font-medium text-[#1f1b16]">{track.metaphor}</div>
+                    <p className="text-[13px] leading-[1.62] text-[#5e554a]">{track.detail}</p>
                   </div>
                 );
               })}
@@ -192,9 +183,8 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
 
         {slide === 4 && (
           <section className="space-y-5">
-            <div className="space-y-2 max-w-[720px]">
-              <div className="font-mono text-[12px] text-[#e5a024]">{s.slide5.kicker}</div>
-              <h2 className="text-[28px] sm:text-[36px] leading-[1.12] font-medium tracking-[-0.02em] text-[#ededed]">
+            <div className="max-w-[740px]">
+              <h2 className="font-display text-[30px] sm:text-[38px] leading-[1.12] font-medium tracking-[-0.02em] text-[#1f1b16]">
                 {s.slide5.headline}
               </h2>
             </div>
@@ -204,12 +194,11 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
 
         {slide === 5 && (
           <section className="space-y-6">
-            <div className="space-y-2.5 max-w-[720px]">
-              <div className="font-mono text-[12px] text-[#e5a024]">{s.slide6.kicker}</div>
-              <h2 className="text-[28px] sm:text-[38px] leading-[1.1] font-medium tracking-[-0.02em] text-[#ededed]">
+            <div className="space-y-2.5 max-w-[740px]">
+              <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.1] font-medium tracking-[-0.02em] text-[#1f1b16]">
                 {s.slide6.headline}
               </h2>
-              <p className="text-[15px] leading-[1.65] text-[#c2c2c7]">{s.slide6.analogy}</p>
+              <p className="text-[15px] leading-[1.68] text-[#5e554a]">{s.slide6.analogy}</p>
             </div>
             <HybridWeightSplitVisual runs={data.runs} lang={lang} />
           </section>
@@ -217,64 +206,59 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
 
         {slide === 6 && (
           <section className="space-y-6">
-            <div className="space-y-2.5 max-w-[720px]">
-              <div className="font-mono text-[12px] text-[#e5a024]">{s.slide7.kicker}</div>
-              <h2 className="text-[28px] sm:text-[38px] leading-[1.1] font-medium tracking-[-0.02em] text-[#ededed]">
+            <div className="space-y-2.5 max-w-[740px]">
+              <h2 className="font-display text-[30px] sm:text-[40px] leading-[1.1] font-medium tracking-[-0.02em] text-[#1f1b16]">
                 {s.slide7.headline}
               </h2>
-              <p className="text-[15px] leading-[1.65] text-[#c2c2c7]">{s.slide7.analogy}</p>
+              <p className="text-[15px] leading-[1.68] text-[#5e554a]">{s.slide7.analogy}</p>
             </div>
             <MiniHorizonDrawChart runs={data.runs} lang={lang} />
           </section>
         )}
 
         {slide === 7 && (
-          <section className="space-y-6">
-            <div className="space-y-2.5 max-w-[720px]">
-              <div className="font-mono text-[12px] text-[#e5a024]">{s.slide8.kicker}</div>
-              <h2 className="text-[30px] sm:text-[40px] leading-[1.1] font-medium tracking-[-0.02em] text-[#ededed]">
+          <section className="space-y-7">
+            <div className="space-y-2.5 max-w-[740px]">
+              <h2 className="font-display text-[32px] sm:text-[42px] leading-[1.1] font-medium tracking-[-0.02em] text-[#1f1b16]">
                 {s.slide8.headline}
               </h2>
-              <p className="text-[15px] leading-[1.65] text-[#a1a1a6]">{s.slide8.summary}</p>
+              <p className="text-[15px] leading-[1.68] text-[#5e554a]">{s.slide8.summary}</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {/* Clean open 3-column decision strip */}
+            <div className="border-y border-[rgba(31,27,22,0.14)] py-6 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x md:divide-[rgba(31,27,22,0.12)]">
               {s.slide8.picks.map((pick, idx) => {
-                const accent =
+                const choiceColor =
                   idx === 0
-                    ? "border-t-[#e5a024] text-[#e5a024]"
+                    ? "text-[#b84314]"
                     : idx === 1
-                      ? "border-t-[#ededed] text-[#ededed]"
-                      : "border-t-[#5ea3c9] text-[#5ea3c9]";
+                      ? "text-[#1f1b16]"
+                      : "text-[#1b5e8a]";
                 return (
                   <div
                     key={pick.choice}
-                    className={`surface-card rounded-2xl p-5 border-t-2 ${accent.split(" ")[0]} space-y-2`}
+                    className={`${idx === 0 ? "md:pr-6" : idx === 1 ? "md:px-6" : "md:pl-6"} space-y-2`}
                   >
-                    <div className="text-[12.5px] text-[#85858b]">{pick.scenario}</div>
-                    <div className={`text-[18px] font-medium ${accent.split(" ")[1]}`}>
+                    <div className="text-[12.5px] text-[#7b7266]">{pick.scenario}</div>
+                    <div className={`font-display text-[22px] font-medium ${choiceColor}`}>
                       {pick.choice}
                     </div>
-                    <p className="text-[13.5px] leading-[1.6] text-[#c2c2c7]">{pick.reason}</p>
+                    <p className="text-[13.5px] leading-[1.62] text-[#5e554a]">{pick.reason}</p>
                   </div>
                 );
               })}
             </div>
 
-            {/* Primary Gate CTA into Full Technical Deep Dive */}
-            <div className="surface-card rounded-2xl p-6 border border-[rgba(229,160,36,0.35)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-              <div className="space-y-1.5 max-w-[54ch]">
-                <div className="inline-flex items-center gap-2 font-mono text-[12px] text-[#e5a024]">
-                  <Terminal size={14} strokeWidth={1.5} />
-                  <span>{lang === "id" ? "Tahap 2 · Bedah Teknis" : "Act 2 · Technical Deep Dive"}</span>
-                </div>
-                <p className="text-[14px] leading-[1.6] text-[#c2c2c7]">{s.slide8.ctaSub}</p>
-              </div>
+            {/* Direct CTA into Technical Mode */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-1">
+              <p className="text-[14px] leading-[1.62] text-[#5e554a] max-w-[54ch]">
+                {s.slide8.ctaSub}
+              </p>
 
               <button
                 type="button"
                 onClick={onEnterTechnical}
-                className="focus-ring shrink-0 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#e5a024] text-[#141415] text-[14px] font-medium hover:bg-[#eda932] transition-colors duration-150 cursor-pointer"
+                className="focus-ring shrink-0 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-[#1f1b16] text-[#fdfbf7] text-[14px] font-medium hover:bg-[#352f27] transition-colors duration-150 cursor-pointer"
               >
                 <span>{s.slide8.ctaPrimary}</span>
                 <ArrowRight size={16} strokeWidth={1.75} />
@@ -284,31 +268,29 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
         )}
       </div>
 
-      {/* Bottom Chapter Control Deck */}
-      <div className="pt-4 border-t border-[rgba(237,237,237,0.08)] flex items-center justify-between gap-4">
+      {/* Bottom Navigation Bar */}
+      <div className="pt-4 border-t border-[rgba(31,27,22,0.12)] flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={goPrev}
           disabled={slide === 0}
-          className={`focus-ring inline-flex items-center gap-2 h-10 px-4 rounded-xl border text-[13px] transition-colors duration-150 ${
+          className={`focus-ring inline-flex items-center gap-2 h-9 px-4 rounded-lg border text-[13px] transition-colors duration-150 ${
             slide === 0
-              ? "border-[rgba(237,237,237,0.05)] text-[#525258] cursor-not-allowed"
-              : "bg-[#19191b] border-[rgba(237,237,237,0.1)] text-[#ededed] hover:bg-[#232325] cursor-pointer"
+              ? "border-[rgba(31,27,22,0.08)] text-[#aba297] cursor-not-allowed"
+              : "bg-[#fdfbf7] border-[rgba(31,27,22,0.16)] text-[#1f1b16] hover:bg-[#efe9df] cursor-pointer"
           }`}
         >
           <ArrowLeft size={15} strokeWidth={1.5} />
           <span>{copy.nav.prev}</span>
         </button>
 
-        <span className="hidden sm:inline font-mono text-[11.5px] text-[#85858b]">
-          {copy.nav.keyboardHint}
-        </span>
+        <span className="hidden sm:inline text-[12px] text-[#7b7266]">{copy.nav.keyboardHint}</span>
 
         {slide < TOTAL_SLIDES - 1 ? (
           <button
             type="button"
             onClick={goNext}
-            className="focus-ring inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-[#ededed] text-[#141415] text-[13px] font-medium hover:bg-white transition-colors duration-150 cursor-pointer"
+            className="focus-ring inline-flex items-center gap-2 h-9 px-5 rounded-lg bg-[#1f1b16] text-[#fdfbf7] text-[13px] font-medium hover:bg-[#352f27] transition-colors duration-150 cursor-pointer"
           >
             <span>{copy.nav.next}</span>
             <ArrowRight size={15} strokeWidth={1.75} />
@@ -317,7 +299,7 @@ export function StoryMode({ data, lang, onEnterTechnical }: StoryModeProps) {
           <button
             type="button"
             onClick={() => setSlide(0)}
-            className="focus-ring inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#19191b] border border-[rgba(237,237,237,0.1)] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#232325] text-[13px] transition-colors duration-150 cursor-pointer"
+            className="focus-ring inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-[#fdfbf7] border border-[rgba(31,27,22,0.16)] text-[#5e554a] hover:text-[#1f1b16] hover:bg-[#efe9df] text-[13px] transition-colors duration-150 cursor-pointer"
           >
             <RotateCcw size={14} strokeWidth={1.5} />
             <span>{copy.nav.replayStory}</span>

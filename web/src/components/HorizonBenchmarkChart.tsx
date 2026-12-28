@@ -44,7 +44,7 @@ export function HorizonBenchmarkChart({
     const built = runs.map((run) => {
       const meta = MODEL_META[run.role_key] ?? {
         shortLabel: run.model_name,
-        color: "#85858b",
+        color: "#8c8378",
         isMainThree: false,
       };
       const pts = sortedH.map((h) => {
@@ -67,11 +67,11 @@ export function HorizonBenchmarkChart({
   }, [runs, metric]);
 
   const width = 760;
-  const height = 320;
-  const padL = 56;
+  const height = 310;
+  const padL = 54;
   const padR = 24;
   const padT = 18;
-  const padB = 38;
+  const padB = 36;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
 
@@ -108,16 +108,16 @@ export function HorizonBenchmarkChart({
                 y1={y}
                 x2={width - padR}
                 y2={y}
-                stroke="rgba(237,237,237,0.07)"
+                stroke="rgba(31,27,22,0.09)"
                 strokeWidth={1}
               />
               <text
                 x={padL - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="#85858b"
+                fill="#7b7266"
                 fontSize="11"
-                fontFamily="IBM Plex Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
               >
                 {formatVal(tick)}
               </text>
@@ -135,16 +135,16 @@ export function HorizonBenchmarkChart({
                 y1={padT}
                 x2={x}
                 y2={height - padB}
-                stroke={isHovered ? "rgba(229,160,36,0.35)" : "rgba(237,237,237,0.04)"}
+                stroke={isHovered ? "rgba(184,67,20,0.4)" : "rgba(31,27,22,0.05)"}
                 strokeDasharray={isHovered ? "3 3" : undefined}
               />
               <text
                 x={x}
-                y={height - 12}
+                y={height - 10}
                 textAnchor="middle"
-                fill={isHovered ? "#ededed" : "#85858b"}
+                fill={isHovered ? "#1f1b16" : "#7b7266"}
                 fontSize="11"
-                fontFamily="IBM Plex Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
               >
                 +{h * 5} {minUnit}
               </text>
@@ -157,7 +157,7 @@ export function HorizonBenchmarkChart({
             .filter((p) => Number.isFinite(p.v))
             .map((p) => ({ x: xScale(p.minutes), y: yScale(p.v), h: p.h }));
           const isFocused = selectedKey ? selectedKey === run.role_key : meta.isMainThree;
-          const opacity = selectedKey ? (isFocused ? 1 : 0.2) : meta.isMainThree ? 0.96 : 0.52;
+          const opacity = selectedKey ? (isFocused ? 1 : 0.16) : meta.isMainThree ? 0.96 : 0.65;
           const strokeWidth =
             selectedKey === run.role_key
               ? 2.8
@@ -187,7 +187,7 @@ export function HorizonBenchmarkChart({
                   cy={pt.y}
                   r={hoveredStep === pt.h && isFocused ? 5 : meta.isMainThree ? 3.5 : 2.5}
                   fill={meta.color}
-                  stroke="#19191b"
+                  stroke="#fdfbf7"
                   strokeWidth={1.5}
                 />
               ))}
@@ -213,9 +213,9 @@ export function HorizonBenchmarkChart({
         })}
       </svg>
 
-      {/* Interactive legend with exact horizon readout */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-[rgba(237,237,237,0.08)]">
-        <span className="font-mono text-[11px] text-[#85858b]">
+      {/* Interactive legend */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-[rgba(31,27,22,0.09)]">
+        <span className="font-mono text-[11px] text-[#7b7266]">
           Horizon +{activeStep * 5} {minUnit}:
         </span>
         {series.map(({ run, meta }) => {
@@ -226,18 +226,18 @@ export function HorizonBenchmarkChart({
               key={run.role_key}
               type="button"
               onClick={() => onSelectKey(isSelected ? null : run.role_key)}
-              className={`focus-ring inline-flex items-center gap-2 text-[12px] rounded-md px-2 py-1 transition-colors duration-150 ${
+              className={`focus-ring inline-flex items-center gap-2 text-[12px] rounded px-2 py-1 transition-colors duration-150 cursor-pointer ${
                 isSelected
-                  ? "bg-[#232325] text-[#ededed]"
-                  : "text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#232325]/60"
+                  ? "bg-[#efe9df] text-[#1f1b16]"
+                  : "text-[#5e554a] hover:text-[#1f1b16] hover:bg-[#efe9df]/60"
               }`}
             >
               <span
-                className="w-2 h-2 rounded-full shrink-0"
+                className="w-2.5 h-0.5 shrink-0"
                 style={{ backgroundColor: meta.color }}
               />
               <span>{meta.shortLabel}</span>
-              <span className="font-mono text-[#ededed] tabular-nums">
+              <span className="font-mono text-[#1f1b16] tabular-nums">
                 {val !== undefined ? `${formatVal(val)}${unitSuffix}` : "—"}
               </span>
             </button>

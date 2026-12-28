@@ -19,7 +19,7 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
 
   if (points.length === 0) {
     return (
-      <div className="h-[320px] flex items-center justify-center text-[13px] text-[#85858b]">
+      <div className="h-[320px] flex items-center justify-center text-[13px] text-[#7b7266]">
         {lang === "id"
           ? "Data sampel prediksi tidak tersedia untuk pilihan ini"
           : "No forecast sample available for this selection"}
@@ -28,11 +28,11 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
   }
 
   const width = 880;
-  const height = 340;
+  const height = 330;
   const padL = 52;
   const padR = 20;
   const padT = 18;
-  const padB = 36;
+  const padB = 34;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
 
@@ -106,27 +106,29 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
 
   return (
     <div className="space-y-4">
-      {/* Live hover telemetry strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] font-mono tabular-nums bg-[#141415] border border-[rgba(237,237,237,0.07)] rounded-[10px] px-4 py-2.5">
-        <span className="text-[#85858b]">
+      {/* Live readout bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] font-mono tabular-nums bg-[#f7f4ee] border border-[rgba(31,27,22,0.09)] rounded-lg px-4 py-2.5">
+        <span className="text-[#7b7266]">
           Target {activePt.target_at.slice(5, 16).replace("T", " ")} UTC
         </span>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <span className="text-[#a1a1a6]">
+          <span className="text-[#5e554a]">
             {COPY[lang].tech.actualLabel}{" "}
-            <strong className="text-[#ededed] font-medium">{activePt.actual.toFixed(1)}</strong>
+            <strong className="text-[#1f1b16] font-medium">{activePt.actual.toFixed(1)}</strong>
           </span>
           {visible.framework && activePt.framework !== undefined && (
-            <span className="text-[#5ea3c9]">Framework {activePt.framework.toFixed(1)}</span>
+            <span className="text-[#1b5e8a]">Framework {activePt.framework.toFixed(1)}</span>
           )}
           {visible.custom && activePt.custom !== undefined && (
-            <span className="text-[#ededed]">Custom {activePt.custom.toFixed(1)}</span>
+            <span className="text-[#1f1b16]">Custom {activePt.custom.toFixed(1)}</span>
           )}
           {visible.hybrid_fusion && activePt.hybrid_fusion !== undefined && (
-            <span className="text-[#e5a024]">Hybrid Fusion {activePt.hybrid_fusion.toFixed(1)}</span>
+            <span className="text-[#b84314] font-medium">
+              Hybrid Fusion {activePt.hybrid_fusion.toFixed(1)}
+            </span>
           )}
           {visible.hybrid_residual && activePt.hybrid_residual !== undefined && (
-            <span className="text-[#d47276]">
+            <span className="text-[#a62639]">
               Hybrid Residual {activePt.hybrid_residual.toFixed(1)}
             </span>
           )}
@@ -152,15 +154,15 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
                 y1={y}
                 x2={width - padR}
                 y2={y}
-                stroke="rgba(237,237,237,0.07)"
+                stroke="rgba(31,27,22,0.09)"
               />
               <text
                 x={padL - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="#85858b"
+                fill="#7b7266"
                 fontSize="11"
-                fontFamily="IBM Plex Mono, monospace"
+                fontFamily="JetBrains Mono, monospace"
               >
                 {tick.toFixed(0)}
               </text>
@@ -174,11 +176,11 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
             <text
               key={p.target_at}
               x={xScale(i)}
-              y={height - 12}
+              y={height - 10}
               textAnchor="middle"
-              fill="#85858b"
+              fill="#7b7266"
               fontSize="11"
-              fontFamily="IBM Plex Mono, monospace"
+              fontFamily="JetBrains Mono, monospace"
             >
               {p.target_at.slice(11, 16)}
             </text>
@@ -190,17 +192,17 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
             d={bandPath}
             fill={
               visible.band === "framework"
-                ? "rgba(94, 163, 201, 0.14)"
-                : "rgba(237, 237, 237, 0.11)"
+                ? "rgba(27, 94, 138, 0.11)"
+                : "rgba(31, 27, 22, 0.08)"
             }
           />
         )}
 
-        {/* Actual observed speed (dashed off-white baseline reference) */}
+        {/* Actual observed speed */}
         <path
           d={buildLine((p) => p.actual)}
           fill="none"
-          stroke="#a1a1a6"
+          stroke="#7b7266"
           strokeWidth={1.8}
           strokeDasharray="5 4"
         />
@@ -209,7 +211,7 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
           <path
             d={buildLine((p) => p.framework)}
             fill="none"
-            stroke="#5ea3c9"
+            stroke="#1b5e8a"
             strokeWidth={1.9}
             strokeLinecap="round"
           />
@@ -218,7 +220,7 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
           <path
             d={buildLine((p) => p.hybrid_residual)}
             fill="none"
-            stroke="#d47276"
+            stroke="#a62639"
             strokeWidth={1.7}
             strokeLinecap="round"
           />
@@ -227,7 +229,7 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
           <path
             d={buildLine((p) => p.custom)}
             fill="none"
-            stroke="#ededed"
+            stroke="#1f1b16"
             strokeWidth={2}
             strokeLinecap="round"
           />
@@ -236,7 +238,7 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
           <path
             d={buildLine((p) => p.hybrid_fusion)}
             fill="none"
-            stroke="#e5a024"
+            stroke="#b84314"
             strokeWidth={2.4}
             strokeLinecap="round"
           />
@@ -249,15 +251,15 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
               y1={padT}
               x2={xScale(hoverIdx)}
               y2={height - padB}
-              stroke="rgba(237,237,237,0.22)"
+              stroke="rgba(31,27,22,0.22)"
               strokeDasharray="3 3"
             />
             <circle
               cx={xScale(hoverIdx)}
               cy={yScale(points[hoverIdx].actual)}
               r={4}
-              fill="#a1a1a6"
-              stroke="#141415"
+              fill="#7b7266"
+              stroke="#fdfbf7"
               strokeWidth={1.5}
             />
             {visible.hybrid_fusion && points[hoverIdx].hybrid_fusion !== undefined && (
@@ -265,8 +267,8 @@ export function ForecastCompareChart({ points, lang, visible }: ForecastCompareC
                 cx={xScale(hoverIdx)}
                 cy={yScale(points[hoverIdx].hybrid_fusion!)}
                 r={4.5}
-                fill="#e5a024"
-                stroke="#141415"
+                fill="#b84314"
+                stroke="#fdfbf7"
                 strokeWidth={1.5}
               />
             )}

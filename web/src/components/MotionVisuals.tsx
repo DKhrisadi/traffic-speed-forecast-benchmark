@@ -1,9 +1,9 @@
-import { Lock, Radio } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { COPY, type Lang } from "../content/i18n";
 import { MODEL_META, type RunEntry, type StaticBenchmarkBundle } from "../types";
 
-export function useCountUp(target: number, durationMs = 850, decimals = 0): string {
+export function useCountUp(target: number, durationMs = 800, decimals = 0): string {
   const [val, setVal] = useState(0);
 
   useEffect(() => {
@@ -41,13 +41,14 @@ export function useCountUp(target: number, durationMs = 850, decimals = 0): stri
 }
 
 /* -------------------------------------------------------------------------- */
-/* SLIDE 1: Subtle 3D Isometric Three-Lane Road Telemetry Deck                */
+/* SLIDE 1: Editorial Isometric 3-Lane Road Slab on Warm Paper                */
 /* -------------------------------------------------------------------------- */
 export function RoadTelemetryDeck({ lanes }: { lanes: [string, string, string] }) {
   const laneConfigs = [
     {
       label: lanes[0],
-      color: "#5ea3c9",
+      pulseColor: "#6fb3e0",
+      swatchColor: "#1b5e8a",
       speed: "4.6s",
       delay: "0s",
       width: "26%",
@@ -55,7 +56,8 @@ export function RoadTelemetryDeck({ lanes }: { lanes: [string, string, string] }
     },
     {
       label: lanes[1],
-      color: "#ededed",
+      pulseColor: "#f7f4ee",
+      swatchColor: "#1f1b16",
       speed: "3.1s",
       delay: "-1.1s",
       width: "34%",
@@ -63,7 +65,8 @@ export function RoadTelemetryDeck({ lanes }: { lanes: [string, string, string] }
     },
     {
       label: lanes[2],
-      color: "#e5a024",
+      pulseColor: "#e67342",
+      swatchColor: "#b84314",
       speed: "2.8s",
       delay: "-0.4s",
       width: "38%",
@@ -72,50 +75,47 @@ export function RoadTelemetryDeck({ lanes }: { lanes: [string, string, string] }
   ];
 
   return (
-    <div className="surface-card rounded-2xl p-4 sm:p-5 overflow-hidden">
-      <div className="road-deck-stage relative h-[176px] sm:h-[192px] flex items-center justify-center overflow-hidden rounded-xl bg-[#141415] border border-[rgba(237,237,237,0.06)]">
-        {/* Subtle technical grid backdrop */}
+    <div className="paper-frame rounded-xl overflow-hidden">
+      <div className="road-deck-stage relative h-[180px] sm:h-[196px] flex items-center justify-center overflow-hidden bg-[#f1ece2]">
+        {/* Fine architectural paper grid */}
         <div
-          className="absolute inset-0 opacity-25 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(237,237,237,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(237,237,237,0.05) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
+              "linear-gradient(rgba(31,27,22,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(31,27,22,0.05) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
           }}
         />
 
-        {/* Tilted 3D highway deck */}
-        <div className="road-deck-plane w-[86%] max-w-[540px] rounded-xl bg-[#19191b] border border-[rgba(237,237,237,0.14)] p-4 shadow-[0_24px_40px_rgba(0,0,0,0.55)]">
-          <div className="space-y-3">
+        {/* Matte dark asphalt road slab grounded with soft natural shadow */}
+        <div className="road-deck-plane w-[84%] max-w-[520px] rounded-lg bg-[#24201c] border border-[rgba(31,27,22,0.28)] p-3.5 shadow-[0_18px_28px_rgba(31,27,22,0.18)]">
+          <div className="space-y-2.5">
             {laneConfigs.map((lane, idx) => (
               <div
                 key={lane.label}
-                className="relative h-9 rounded-md bg-[#121214] border border-[rgba(237,237,237,0.07)] overflow-hidden flex items-center"
+                className="relative h-8 rounded bg-[#181512] overflow-hidden flex items-center"
               >
-                {/* Dashed asphalt lane divider */}
                 <div
                   className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px opacity-30"
                   style={{
                     backgroundImage:
-                      "repeating-linear-gradient(90deg, rgba(237,237,237,0.5) 0 12px, transparent 12px 24px)",
+                      "repeating-linear-gradient(90deg, rgba(247,244,238,0.6) 0 12px, transparent 12px 24px)",
                   }}
                 />
-                {/* Moving telemetry pulse */}
                 <div
-                  className="lane-pulse absolute top-1/2 -translate-y-1/2 h-2 rounded-full"
+                  className="lane-pulse absolute top-1/2 -translate-y-1/2 h-1.5 rounded-full"
                   style={{
                     width: lane.width,
-                    backgroundColor: lane.color,
+                    backgroundColor: lane.pulseColor,
                     animationDuration: lane.speed,
                     animationDelay: lane.delay,
                   }}
                 />
-                {/* Second offset vehicle pulse for continuous flow */}
                 <div
-                  className="lane-pulse absolute top-1/2 -translate-y-1/2 h-1.5 rounded-full opacity-55"
+                  className="lane-pulse absolute top-1/2 -translate-y-1/2 h-1 rounded-full opacity-55"
                   style={{
                     width: "14%",
-                    backgroundColor: lane.color,
+                    backgroundColor: lane.pulseColor,
                     animationDuration: lane.speed,
                     animationDelay: `${-2.1 - idx * 0.4}s`,
                   }}
@@ -125,28 +125,26 @@ export function RoadTelemetryDeck({ lanes }: { lanes: [string, string, string] }
           </div>
         </div>
 
-        {/* Corner telemetry tag */}
-        <div className="absolute top-3 left-3.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#85858b]">
-          <Radio size={13} strokeWidth={1.5} className="text-[#e5a024]" />
-          <span>5-min · 12 sensors · 4 horizons</span>
+        <div className="absolute top-3 left-4 font-mono text-[11px] text-[#7b7266]">
+          5-min · 12 sensors · +15m to +120m
         </div>
       </div>
 
-      {/* Crisp flat legend strip */}
-      <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      {/* Flat divided editorial strip — zero nested pill cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(31,27,22,0.1)] bg-[#fdfbf7]">
         {laneConfigs.map((lane) => (
           <div
             key={lane.label}
-            className="surface-inset rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2"
+            className="px-4 py-3 flex items-center justify-between gap-2 text-[12.5px]"
           >
-            <span className="inline-flex items-center gap-2 text-[12.5px] text-[#ededed] truncate">
+            <span className="inline-flex items-center gap-2 text-[#1f1b16] font-medium">
               <span
-                className="w-2 h-2 rounded-full shrink-0"
-                style={{ backgroundColor: lane.color }}
+                className="w-2.5 h-0.5 shrink-0"
+                style={{ backgroundColor: lane.swatchColor }}
               />
-              <span className="truncate">{lane.label}</span>
+              <span>{lane.label}</span>
             </span>
-            <span className="font-mono text-[11px] text-[#85858b] shrink-0 tabular-nums">
+            <span className="font-mono text-[11.5px] text-[#5e554a] tabular-nums">
               {lane.metric}
             </span>
           </div>
@@ -157,91 +155,59 @@ export function RoadTelemetryDeck({ lanes }: { lanes: [string, string, string] }
 }
 
 /* -------------------------------------------------------------------------- */
-/* SLIDE 2: Real Data Scale Animated Counters                                 */
+/* SLIDE 2: Open Editorial Typographic Stat Strip (Zero Card Soup)            */
 /* -------------------------------------------------------------------------- */
 export function DataScaleVisual({ data, lang }: { data: StaticBenchmarkBundle; lang: Lang }) {
   const c = COPY[lang].story.slide2;
-  const obsCount = useCountUp(data.dataset.total_observations, 900, 0);
-  const jktCount = useCountUp(data.jakarta_context.total_segments ?? 14549, 950, 0);
-  const quotaCount = useCountUp(2500, 800, 0);
+  const obsCount = useCountUp(data.dataset.total_observations, 850, 0);
+  const jktCount = useCountUp(data.jakarta_context.total_segments ?? 14549, 900, 0);
+  const quotaCount = useCountUp(2500, 750, 0);
 
-  const cards = [
-    {
-      value: obsCount,
-      suffix: "",
-      label: c.stat1Label,
-      sub: c.stat1Sub,
-      accent: "#e5a024",
-    },
-    {
-      value: jktCount,
-      suffix: "",
-      label: c.stat2Label,
-      sub: c.stat2Sub,
-      accent: "#ededed",
-    },
+  const stats = [
+    { value: obsCount, suffix: "", label: c.stat1Label, sub: c.stat1Sub },
+    { value: jktCount, suffix: "", label: c.stat2Label, sub: c.stat2Sub },
     {
       value: quotaCount,
-      suffix: "/day",
+      suffix: lang === "id" ? "/hari" : "/day",
       label: c.stat3Label,
       sub: c.stat3Sub,
-      accent: "#5ea3c9",
     },
   ];
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        {cards.map((card) => (
+      <div className="border-y border-[rgba(31,27,22,0.14)] py-6 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x md:divide-[rgba(31,27,22,0.12)]">
+        {stats.map((st, idx) => (
           <div
-            key={card.label}
-            className="surface-card rounded-2xl p-5 flex flex-col justify-between gap-3"
+            key={st.label}
+            className={`${idx === 0 ? "md:pr-6" : idx === 1 ? "md:px-6" : "md:pl-6"} space-y-2`}
           >
-            <div className="flex items-center gap-2">
-              <span
-                className="w-2 h-2 rounded-full shrink-0"
-                style={{ backgroundColor: card.accent }}
-              />
-              <span className="text-[12.5px] text-[#a1a1a6]">{card.label}</span>
-            </div>
-            <div className="font-mono text-[32px] leading-none font-medium tracking-[-0.02em] text-[#ededed] tabular-nums">
-              {card.value}
-              {card.suffix && (
-                <span className="text-[14px] text-[#85858b] ml-1">{card.suffix}</span>
+            <div className="font-display text-[38px] leading-none font-medium tracking-[-0.02em] text-[#1f1b16] tabular-nums">
+              {st.value}
+              {st.suffix && (
+                <span className="font-sans text-[14px] font-normal text-[#7b7266] ml-1">
+                  {st.suffix}
+                </span>
               )}
             </div>
-            <p className="text-[12.5px] leading-[1.5] text-[#85858b]">{card.sub}</p>
+            <div className="text-[13.5px] font-medium text-[#1f1b16]">{st.label}</div>
+            <p className="text-[13px] leading-[1.55] text-[#5e554a]">{st.sub}</p>
           </div>
         ))}
       </div>
 
-      {/* 5-min sampling cadence indicator */}
-      <div className="surface-inset rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-mono text-[11.5px] text-[#a1a1a6]">
-          <span className="text-[#e5a024]">DOI</span>
-          <span>{data.dataset.source_doi}</span>
-          <span className="text-[#525258]">·</span>
-          <span>{data.jakarta_context.doi ?? "10.5281/zenodo.18650760"}</span>
-        </div>
-        <div className="flex items-center gap-1" aria-hidden="true">
-          {Array.from({ length: 16 }).map((_, i) => (
-            <span
-              key={i}
-              className="w-1 rounded-full bg-[#2b2b30]"
-              style={{
-                height: `${8 + ((i * 7) % 12)}px`,
-                backgroundColor: i >= 12 ? "#e5a024" : i >= 9 ? "#5ea3c9" : "#323238",
-              }}
-            />
-          ))}
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11.5px] text-[#7b7266]">
+        <span>
+          DOI {data.dataset.source_doi} · {data.jakarta_context.doi ?? "10.5281/zenodo.18650760"}
+        </span>
+        <span>Open-Meteo · TomTom Flow v4 · HERE v7</span>
       </div>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* SLIDE 3: Chronological Split & Time-Barrier Visual                         */
+/* SLIDE 3: Pixel-Aligned Proportional 70 / 15 / 15 Chronological Timeline    */
 /* -------------------------------------------------------------------------- */
 export function ChronologicalSplitVisual({
   data,
@@ -251,308 +217,326 @@ export function ChronologicalSplitVisual({
   lang: Lang;
 }) {
   const c = COPY[lang].story.slide3;
-  const trainEnd = data.dataset.split.train_end?.slice(0, 16).replace("T", " ") ?? "2017-01-10 19:05";
-  const valEnd = data.dataset.split.val_end?.slice(0, 16).replace("T", " ") ?? "2017-01-12 21:30";
+  const nPairs = data.dataset.split.n_eval_rows ?? 576;
+
+  const segments = [
+    {
+      widthClass: "sm:w-[70%]",
+      barBg: "#1f1b16",
+      textColor: "#1f1b16",
+      pct: "70%",
+      label: c.trainLabel,
+      dateLine: lang === "id" ? "01–10 Jan 2017" : "Jan 01–10, 2017",
+      subLine: "s.d. 19:05 UTC",
+      subLineEn: "until 19:05 UTC",
+      delay: "0ms",
+    },
+    {
+      widthClass: "sm:w-[15%]",
+      barBg: "#1b5e8a",
+      textColor: "#1b5e8a",
+      pct: "15%",
+      label: c.valLabel,
+      dateLine: lang === "id" ? "10–12 Jan" : "Jan 10–12",
+      subLine: "s.d. 21:30",
+      subLineEn: "until 21:30",
+      delay: "120ms",
+    },
+    {
+      widthClass: "sm:w-[15%]",
+      barBg: "#b84314",
+      textColor: "#b84314",
+      pct: "15%",
+      label: c.testLabel,
+      dateLine: lang === "id" ? "12–14 Jan" : "Jan 12–14",
+      subLine: `${nPairs} uji`,
+      subLineEn: `${nPairs} pairs`,
+      delay: "240ms",
+    },
+  ];
 
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
-      {/* Timeline bar */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between font-mono text-[11.5px] text-[#85858b]">
-          <span>t = 0</span>
-          <span className="inline-flex items-center gap-1.5 text-[#e5a024]">
-            <Lock size={12} strokeWidth={1.5} />
-            <span>{lang === "id" ? "Batas waktu ketat" : "Strict time barrier"}</span>
+    <div className="space-y-6">
+      {/* Proportional timeline — each column owns BOTH its colored bar AND its aligned caption */}
+      <div className="paper-frame rounded-xl p-5 space-y-3">
+        <div className="flex items-center justify-between text-[12px] text-[#7b7266]">
+          <span className="font-mono">01 Jan 2017</span>
+          <span className="inline-flex items-center gap-1.5 text-[#5e554a]">
+            <Lock size={13} strokeWidth={1.5} />
+            <span>
+              {lang === "id"
+                ? "Garis waktu dikunci — tidak pernah diacak"
+                : "Locked chronological order — never shuffled"}
+            </span>
           </span>
-          <span>t = 14d</span>
+          <span className="font-mono">14 Jan 2017</span>
         </div>
 
-        <div className="flex gap-1.5 h-12">
-          <div
-            className="w-[70%] bar-grow rounded-lg bg-[#232327] border border-[rgba(237,237,237,0.12)] px-3 flex items-center justify-between overflow-hidden"
-            style={{ animationDelay: "0ms" }}
-          >
-            <span className="text-[12.5px] font-medium text-[#ededed] truncate">
-              {c.trainLabel}
-            </span>
-            <span className="hidden sm:inline font-mono text-[11px] text-[#85858b]">70%</span>
-          </div>
-          <div
-            className="w-[15%] bar-grow rounded-lg bg-[#5ea3c9]/15 border border-[#5ea3c9]/45 px-2 flex items-center justify-center overflow-hidden"
-            style={{ animationDelay: "140ms" }}
-          >
-            <span className="font-mono text-[11.5px] text-[#5ea3c9] font-medium truncate">
-              15% Val
-            </span>
-          </div>
-          <div
-            className="w-[15%] bar-grow rounded-lg bg-[#e5a024]/18 border border-[#e5a024]/55 px-2 flex items-center justify-center overflow-hidden"
-            style={{ animationDelay: "280ms" }}
-          >
-            <span className="font-mono text-[11.5px] text-[#e5a024] font-medium truncate">
-              15% Test
-            </span>
-          </div>
-        </div>
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-2">
+          {segments.map((seg) => (
+            <div key={seg.label} className={`${seg.widthClass} min-w-0 flex flex-col`}>
+              <div
+                className="h-10 rounded-md bar-grow px-3 flex items-center justify-between text-[#fdfbf7]"
+                style={{ backgroundColor: seg.barBg, animationDelay: seg.delay }}
+              >
+                <span className="font-mono text-[12px] font-medium tabular-nums">{seg.pct}</span>
+                {seg.pct === "70%" && (
+                  <span className="text-[12px] text-[#fdfbf7]/80 truncate ml-2">{seg.label}</span>
+                )}
+              </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 font-mono text-[11px] text-[#85858b] tabular-nums">
-          <div>
-            <span className="text-[#ededed]">{c.trainLabel}</span>
-            <div>≤ {trainEnd} UTC</div>
-          </div>
-          <div>
-            <span className="text-[#5ea3c9]">{c.valLabel}</span>
-            <div>≤ {valEnd} UTC</div>
-          </div>
-          <div>
-            <span className="text-[#e5a024]">{c.testLabel}</span>
-            <div>&gt; {valEnd} UTC ({data.dataset.split.n_eval_rows ?? 576} pairs)</div>
-          </div>
+              {/* Matching vertical tick + label directly beneath its exact colored block */}
+              <div
+                className="mt-2.5 pl-2.5 border-l-2 space-y-0.5"
+                style={{ borderColor: seg.barBg }}
+              >
+                <div
+                  className="text-[12.5px] font-medium leading-snug"
+                  style={{ color: seg.textColor }}
+                >
+                  {seg.label}
+                </div>
+                <div className="font-mono text-[11px] leading-snug text-[#7b7266] tabular-nums">
+                  <div>{seg.dateLine}</div>
+                  <div>{lang === "id" ? seg.subLine : seg.subLineEn}</div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* 3 crisp rules */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-[rgba(237,237,237,0.07)]">
+      {/* Plain ruled list — zero nested boxes */}
+      <ol className="border-t border-[rgba(31,27,22,0.12)] divide-y divide-[rgba(31,27,22,0.09)]">
         {c.rules.map((rule, idx) => (
-          <div key={idx} className="surface-inset rounded-xl p-3.5 flex items-start gap-2.5">
-            <span className="font-mono text-[11px] text-[#e5a024] mt-0.5 shrink-0">
-              0{idx + 1}
-            </span>
-            <p className="text-[13px] leading-[1.55] text-[#c2c2c7]">{rule}</p>
-          </div>
+          <li key={idx} className="py-3 flex items-baseline gap-4 text-[13.5px] leading-[1.6]">
+            <span className="font-mono text-[11.5px] text-[#7b7266] shrink-0">0{idx + 1}</span>
+            <span className="text-[#5e554a]">{rule}</span>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* SLIDE 4: Three Contenders Animated Signal Flow SVG                         */
+/* SLIDE 4: Ink-on-Paper Architectural Signal Flow SVG                        */
 /* -------------------------------------------------------------------------- */
 export function ThreeTrackFlowVisual({ lang }: { lang: Lang }) {
   const inputLabel = lang === "id" ? "Data 5-menit" : "5-min Road Data";
-  const subInput = lang === "id" ? "48.384 observasi" : "48,384 readings";
+  const subInput = lang === "id" ? "48.384 rekaman" : "48,384 readings";
 
   return (
-    <div className="surface-card rounded-2xl p-4 sm:p-5 overflow-hidden">
+    <div className="paper-frame rounded-xl p-4 sm:p-5 overflow-hidden">
       <svg
-        viewBox="0 0 840 190"
+        viewBox="0 0 840 186"
         className="w-full h-auto block select-none"
         role="img"
         aria-label={
           lang === "id"
-            ? "Diagram alur tiga model: Framework, Custom, dan Hybrid"
+            ? "Diagram alur tiga pendekatan: Framework, Custom, dan Hybrid"
             : "Flow diagram of three approaches: Framework, Custom, and Hybrid"
         }
       >
-        {/* Animated signal wires */}
-        {/* Input -> Framework */}
+        {/* Signal connectors */}
         <path
-          d="M 176 95 C 235 95, 240 36, 304 36"
+          d="M 176 93 C 235 93, 240 34, 304 34"
           fill="none"
-          stroke="#5ea3c9"
+          stroke="#1b5e8a"
+          strokeWidth="1.6"
+          className="animate-dash-flow"
+        />
+        <path
+          d="M 176 93 L 304 93"
+          fill="none"
+          stroke="#1f1b16"
+          strokeWidth="1.6"
+          className="animate-dash-flow"
+        />
+        <path
+          d="M 176 93 C 235 93, 240 152, 304 152"
+          fill="none"
+          stroke="rgba(184,67,20,0.5)"
+          strokeWidth="1.4"
+          className="animate-dash-flow"
+        />
+        <path
+          d="M 520 34 C 584 34, 584 126, 636 126"
+          fill="none"
+          stroke="#1b5e8a"
+          strokeWidth="1.6"
+          className="animate-dash-flow"
+        />
+        <path
+          d="M 520 93 C 580 93, 580 144, 636 144"
+          fill="none"
+          stroke="#1f1b16"
+          strokeWidth="1.6"
+          className="animate-dash-flow"
+        />
+        <path
+          d="M 520 154 C 578 154, 578 162, 636 162"
+          fill="none"
+          stroke="#b84314"
           strokeWidth="1.8"
-          className="animate-dash-flow"
-        />
-        {/* Input -> Custom */}
-        <path
-          d="M 176 95 L 304 95"
-          fill="none"
-          stroke="#ededed"
-          strokeWidth="1.8"
-          className="animate-dash-flow"
-        />
-        {/* Input -> Hybrid direct */}
-        <path
-          d="M 176 95 C 235 95, 240 154, 304 154"
-          fill="none"
-          stroke="rgba(229,160,36,0.45)"
-          strokeWidth="1.5"
-          className="animate-dash-flow"
-        />
-        {/* Framework -> Hybrid merge */}
-        <path
-          d="M 520 36 C 584 36, 584 128, 636 128"
-          fill="none"
-          stroke="#5ea3c9"
-          strokeWidth="1.8"
-          className="animate-dash-flow"
-        />
-        {/* Custom -> Hybrid merge */}
-        <path
-          d="M 520 95 C 580 95, 580 146, 636 146"
-          fill="none"
-          stroke="#ededed"
-          strokeWidth="1.8"
-          className="animate-dash-flow"
-        />
-        {/* Hybrid node line */}
-        <path
-          d="M 520 156 C 578 156, 578 164, 636 164"
-          fill="none"
-          stroke="#e5a024"
-          strokeWidth="2"
           className="animate-dash-flow"
         />
 
-        {/* Shared Input Node */}
+        {/* Shared Input */}
         <rect
           x="14"
-          y="61"
+          y="59"
           width="162"
           height="68"
-          rx="12"
-          fill="#141415"
-          stroke="rgba(237,237,237,0.16)"
+          rx="8"
+          fill="#f7f4ee"
+          stroke="rgba(31,27,22,0.22)"
           strokeWidth="1.2"
         />
         <text
           x="95"
-          y="89"
+          y="87"
           textAnchor="middle"
-          fill="#ededed"
+          fill="#1f1b16"
           fontSize="13"
-          fontWeight="500"
-          fontFamily="IBM Plex Sans, sans-serif"
+          fontWeight="600"
+          fontFamily="Plus Jakarta Sans, sans-serif"
         >
           {inputLabel}
         </text>
         <text
           x="95"
-          y="109"
+          y="107"
           textAnchor="middle"
-          fill="#85858b"
+          fill="#7b7266"
           fontSize="11"
-          fontFamily="IBM Plex Mono, monospace"
+          fontFamily="JetBrains Mono, monospace"
         >
           {subInput}
         </text>
 
-        {/* Framework Box */}
+        {/* Framework */}
         <rect
           x="304"
-          y="12"
+          y="10"
           width="216"
           height="48"
-          rx="10"
-          fill="#141415"
-          stroke="rgba(94,163,201,0.55)"
+          rx="8"
+          fill="#fdfbf7"
+          stroke="#1b5e8a"
           strokeWidth="1.2"
         />
-        <circle cx="322" cy="36" r="4" fill="#5ea3c9" />
         <text
-          x="336"
-          y="33"
-          fill="#ededed"
+          x="320"
+          y="31"
+          fill="#1b5e8a"
           fontSize="12.5"
-          fontWeight="500"
-          fontFamily="IBM Plex Sans, sans-serif"
+          fontWeight="600"
+          fontFamily="Plus Jakarta Sans, sans-serif"
         >
           Framework · AutoTheta
         </text>
         <text
-          x="336"
-          y="49"
-          fill="#85858b"
+          x="320"
+          y="47"
+          fill="#7b7266"
           fontSize="10.5"
-          fontFamily="IBM Plex Mono, monospace"
+          fontFamily="JetBrains Mono, monospace"
         >
           StatsForecast · per-sensor
         </text>
 
-        {/* Custom Box */}
+        {/* Custom */}
         <rect
           x="304"
-          y="71"
+          y="69"
           width="216"
           height="48"
-          rx="10"
-          fill="#141415"
-          stroke="rgba(237,237,237,0.35)"
+          rx="8"
+          fill="#fdfbf7"
+          stroke="#1f1b16"
           strokeWidth="1.2"
         />
-        <circle cx="322" cy="95" r="4" fill="#ededed" />
         <text
-          x="336"
-          y="92"
-          fill="#ededed"
+          x="320"
+          y="90"
+          fill="#1f1b16"
           fontSize="12.5"
-          fontWeight="500"
-          fontFamily="IBM Plex Sans, sans-serif"
+          fontWeight="600"
+          fontFamily="Plus Jakarta Sans, sans-serif"
         >
           Custom · LightGBM
         </text>
         <text
-          x="336"
-          y="108"
-          fill="#85858b"
+          x="320"
+          y="106"
+          fill="#7b7266"
           fontSize="10.5"
-          fontFamily="IBM Plex Mono, monospace"
+          fontFamily="JetBrains Mono, monospace"
         >
           causal lags + rush-hour
         </text>
 
-        {/* Hybrid Embed Staging */}
+        {/* Hybrid Embed */}
         <rect
           x="304"
-          y="130"
+          y="128"
           width="216"
           height="48"
-          rx="10"
-          fill="#141415"
-          stroke="rgba(229,160,36,0.45)"
+          rx="8"
+          fill="#fdfbf7"
+          stroke="rgba(184,67,20,0.45)"
           strokeWidth="1.2"
         />
-        <circle cx="322" cy="154" r="4" fill="#e5a024" />
         <text
-          x="336"
-          y="151"
-          fill="#ededed"
+          x="320"
+          y="149"
+          fill="#b84314"
           fontSize="12.5"
-          fontWeight="500"
-          fontFamily="IBM Plex Sans, sans-serif"
+          fontWeight="600"
+          fontFamily="Plus Jakarta Sans, sans-serif"
         >
-          Hybrid Embed
+          Hybrid Integration
         </text>
         <text
-          x="336"
-          y="167"
-          fill="#85858b"
+          x="320"
+          y="165"
+          fill="#7b7266"
           fontSize="10.5"
-          fontFamily="IBM Plex Mono, monospace"
+          fontFamily="JetBrains Mono, monospace"
         >
           Fusion &amp; Residual paths
         </text>
 
-        {/* Output Hybrid Box */}
+        {/* Final Hybrid Output */}
         <rect
           x="636"
-          y="112"
+          y="110"
           width="190"
           height="66"
-          rx="12"
-          fill="rgba(229,160,36,0.1)"
-          stroke="#e5a024"
-          strokeWidth="1.5"
+          rx="8"
+          fill="#1f1b16"
+          stroke="#1f1b16"
+          strokeWidth="1.2"
         />
         <text
           x="731"
-          y="141"
+          y="139"
           textAnchor="middle"
-          fill="#ededed"
+          fill="#fdfbf7"
           fontSize="13"
-          fontWeight="500"
-          fontFamily="IBM Plex Sans, sans-serif"
+          fontWeight="600"
+          fontFamily="Plus Jakarta Sans, sans-serif"
         >
           Hybrid Output
         </text>
         <text
           x="731"
-          y="161"
+          y="159"
           textAnchor="middle"
-          fill="#e5a024"
+          fill="#efe9df"
           fontSize="11"
-          fontFamily="IBM Plex Mono, monospace"
+          fontFamily="JetBrains Mono, monospace"
         >
           Framework + Custom
         </text>
@@ -562,7 +546,7 @@ export function ThreeTrackFlowVisual({ lang }: { lang: Lang }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* SLIDE 5: Winner Odometer + 6-Model Animated Race Bars                      */
+/* SLIDE 5: Editorial Winner Readout + Clean 6-Model Horizontal Bars          */
 /* -------------------------------------------------------------------------- */
 export function WinnerRaceBars({ runs, lang }: { runs: RunEntry[]; lang: Lang }) {
   const c = COPY[lang].story.slide5;
@@ -571,38 +555,40 @@ export function WinnerRaceBars({ runs, lang }: { runs: RunEntry[]; lang: Lang })
   );
   const maxMae = Math.max(...sorted.map((r) => r.overall_metrics.mae ?? 1), 1);
 
-  const winnerMae = useCountUp(sorted[0]?.overall_metrics.mae ?? 3.576, 900, 3);
-  const runnerMae = useCountUp(sorted[1]?.overall_metrics.mae ?? 3.58, 950, 3);
+  const winnerMae = useCountUp(sorted[0]?.overall_metrics.mae ?? 3.576, 850, 3);
+  const runnerMae = useCountUp(sorted[1]?.overall_metrics.mae ?? 3.58, 900, 3);
 
   return (
-    <div className="space-y-4">
-      {/* Top 2 Hero Callouts */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div className="surface-card rounded-2xl p-5 border-l-2 border-l-[#e5a024]">
-          <div className="font-mono text-[11.5px] text-[#e5a024]">#1 · Hybrid Fusion</div>
-          <div className="mt-2 font-mono text-[38px] leading-none font-medium tracking-[-0.03em] text-[#ededed] tabular-nums">
-            {winnerMae} <span className="text-[15px] text-[#85858b]">km/h</span>
+    <div className="space-y-5">
+      {/* Open 2-column verdict numbers — no boxed cards */}
+      <div className="border-y border-[rgba(31,27,22,0.14)] py-5 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 sm:divide-x sm:divide-[rgba(31,27,22,0.12)]">
+        <div className="sm:pr-6 space-y-1.5">
+          <div className="text-[12.5px] font-medium text-[#b84314]">#1 · Hybrid Fusion</div>
+          <div className="font-display text-[38px] leading-none font-medium tracking-[-0.02em] text-[#1f1b16] tabular-nums">
+            {winnerMae}{" "}
+            <span className="font-sans text-[14px] font-normal text-[#7b7266]">km/h</span>
           </div>
-          <p className="mt-2.5 text-[13px] leading-[1.55] text-[#a1a1a6]">{c.winnerSub}</p>
+          <p className="text-[13px] leading-[1.55] text-[#5e554a] pt-1">{c.winnerSub}</p>
         </div>
 
-        <div className="surface-card rounded-2xl p-5 border-l-2 border-l-[#ededed]">
-          <div className="font-mono text-[11.5px] text-[#a1a1a6]">#2 · Custom LightGBM</div>
-          <div className="mt-2 font-mono text-[38px] leading-none font-medium tracking-[-0.03em] text-[#ededed] tabular-nums">
-            {runnerMae} <span className="text-[15px] text-[#85858b]">km/h</span>
+        <div className="sm:pl-6 space-y-1.5">
+          <div className="text-[12.5px] font-medium text-[#1f1b16]">#2 · Custom LightGBM</div>
+          <div className="font-display text-[38px] leading-none font-medium tracking-[-0.02em] text-[#1f1b16] tabular-nums">
+            {runnerMae}{" "}
+            <span className="font-sans text-[14px] font-normal text-[#7b7266]">km/h</span>
           </div>
-          <p className="mt-2.5 text-[13px] leading-[1.55] text-[#a1a1a6]">{c.runnerSub}</p>
+          <p className="text-[13px] leading-[1.55] text-[#5e554a] pt-1">{c.runnerSub}</p>
         </div>
       </div>
 
-      {/* 6-Model Race Bars */}
-      <div className="surface-card rounded-2xl p-5 space-y-3">
-        <div className="flex items-center justify-between text-[11.5px] font-mono text-[#85858b]">
+      {/* Clean editorial bar chart */}
+      <div className="paper-frame rounded-xl p-5 space-y-3">
+        <div className="flex items-center justify-between text-[11.5px] font-mono text-[#7b7266] pb-1 border-b border-[rgba(31,27,22,0.08)]">
           <span>MAE — {c.unit}</span>
           <span>p95</span>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="divide-y divide-[rgba(31,27,22,0.07)]">
           {sorted.map((run, idx) => {
             const meta = MODEL_META[run.role_key];
             const mae = run.overall_metrics.mae ?? 0;
@@ -610,46 +596,41 @@ export function WinnerRaceBars({ runs, lang }: { runs: RunEntry[]; lang: Lang })
             const isFirst = idx === 0;
 
             return (
-              <div
-                key={run.role_key}
-                className={`rounded-xl px-3.5 py-2.5 ${
-                  isFirst
-                    ? "bg-[#232325] border border-[rgba(229,160,36,0.32)]"
-                    : "surface-inset"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 text-[13px] mb-1.5">
-                  <div className="inline-flex items-center gap-2 min-w-0">
+              <div key={run.role_key} className="py-2.5 first:pt-1 last:pb-1 space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-[13px]">
+                  <div className="inline-flex items-center gap-2.5 min-w-0">
                     <span
                       className={`font-mono text-[11px] w-5 shrink-0 ${
-                        isFirst ? "text-[#e5a024]" : "text-[#85858b]"
+                        isFirst ? "text-[#b84314] font-medium" : "text-[#7b7266]"
                       }`}
                     >
                       #{idx + 1}
                     </span>
                     <span
-                      className="w-2 h-2 rounded-full shrink-0"
-                      style={{ backgroundColor: meta.color }}
-                    />
-                    <span className="text-[#ededed] font-medium truncate">{meta.shortLabel}</span>
+                      className={`truncate ${
+                        isFirst ? "text-[#1f1b16] font-semibold" : "text-[#1f1b16] font-medium"
+                      }`}
+                    >
+                      {meta.shortLabel}
+                    </span>
                   </div>
-                  <div className="inline-flex items-center gap-4 font-mono text-[12px] shrink-0 tabular-nums">
-                    <span className={isFirst ? "text-[#e5a024] font-medium" : "text-[#ededed]"}>
+                  <div className="inline-flex items-center gap-5 font-mono text-[12px] shrink-0 tabular-nums">
+                    <span className={isFirst ? "text-[#b84314] font-medium" : "text-[#1f1b16]"}>
                       {mae.toFixed(3)} km/h
                     </span>
-                    <span className="text-[#85858b] w-16 text-right">
+                    <span className="text-[#7b7266] w-14 text-right">
                       {run.operational.infer_p95_ms.toFixed(0)} ms
                     </span>
                   </div>
                 </div>
 
-                <div className="h-1.5 rounded-full bg-[#19191b] overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[#efe9df] overflow-hidden">
                   <div
                     className="h-full rounded-full bar-grow"
                     style={{
                       width: `${pct}%`,
                       backgroundColor: meta.color,
-                      animationDelay: `${idx * 75}ms`,
+                      animationDelay: `${idx * 65}ms`,
                     }}
                   />
                 </div>
@@ -658,14 +639,14 @@ export function WinnerRaceBars({ runs, lang }: { runs: RunEntry[]; lang: Lang })
           })}
         </div>
 
-        <p className="pt-2 text-[12.5px] leading-[1.55] text-[#85858b]">{c.barsCaption}</p>
+        <p className="pt-2 text-[12.5px] leading-[1.55] text-[#5e554a]">{c.barsCaption}</p>
       </div>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* SLIDE 6: Hybrid Fusion vs Hybrid Residual Weight Split                     */
+/* SLIDE 6: Hybrid Weight Split + Open 2-Column Editorial Comparison          */
 /* -------------------------------------------------------------------------- */
 export function HybridWeightSplitVisual({ runs, lang }: { runs: RunEntry[]; lang: Lang }) {
   const c = COPY[lang].story.slide6;
@@ -674,40 +655,43 @@ export function HybridWeightSplitVisual({ runs, lang }: { runs: RunEntry[]; lang
   const fwW = Number(fusionRun?.parameters?.framework_weight ?? 0.0136) * 100;
 
   return (
-    <div className="space-y-4">
-      {/* Stacked Weight Visualizer */}
-      <div className="surface-card rounded-2xl p-5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[12px]">
-          <span className="text-[#ededed]">
-            {c.weightCustom} · {customW.toFixed(2)}%
+    <div className="space-y-6">
+      <div className="paper-frame rounded-xl p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+          <span className="font-medium text-[#1f1b16]">
+            {c.weightCustom}{" "}
+            <span className="font-mono text-[12px] text-[#5e554a] ml-1">
+              {customW.toFixed(2)}%
+            </span>
           </span>
-          <span className="text-[#5ea3c9]">
-            {c.weightFramework} · {fwW.toFixed(2)}%
+          <span className="font-medium text-[#1b5e8a]">
+            {c.weightFramework}{" "}
+            <span className="font-mono text-[12px] ml-1">{fwW.toFixed(2)}%</span>
           </span>
         </div>
 
-        <div className="h-5 rounded-lg bg-[#141415] border border-[rgba(237,237,237,0.08)] overflow-hidden flex">
+        <div className="h-4 rounded-md bg-[#efe9df] overflow-hidden flex gap-0.5">
           <div
-            className="h-full bg-[#ededed] bar-grow"
-            style={{ width: `${Math.max(92, customW)}%` }}
+            className="h-full bg-[#1f1b16] bar-grow"
+            style={{ width: `${Math.max(93, customW)}%` }}
           />
           <div
-            className="h-full bg-[#5ea3c9] bar-grow"
-            style={{ width: `${Math.max(4, fwW)}%`, animationDelay: "180ms" }}
+            className="h-full bg-[#1b5e8a] bar-grow"
+            style={{ width: `${Math.max(4, fwW)}%`, animationDelay: "160ms" }}
           />
         </div>
       </div>
 
-      {/* Fusion vs Residual Contrast Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="surface-card rounded-2xl p-5 border-t-2 border-t-[#e5a024] space-y-2.5">
-          <div className="font-mono text-[12px] text-[#e5a024]">{c.fusionTitle}</div>
-          <p className="text-[14px] leading-[1.65] text-[#c2c2c7]">{c.fusionBody}</p>
+      {/* Open 2-column typographic contrast — zero colored-border cards */}
+      <div className="border-t border-[rgba(31,27,22,0.14)] pt-5 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div className="space-y-2">
+          <h3 className="text-[14.5px] font-semibold text-[#b84314]">{c.fusionTitle}</h3>
+          <p className="text-[14px] leading-[1.68] text-[#5e554a]">{c.fusionBody}</p>
         </div>
 
-        <div className="surface-card rounded-2xl p-5 border-t-2 border-t-[#d47276] space-y-2.5">
-          <div className="font-mono text-[12px] text-[#d47276]">{c.residualTitle}</div>
-          <p className="text-[14px] leading-[1.65] text-[#c2c2c7]">{c.residualBody}</p>
+        <div className="space-y-2">
+          <h3 className="text-[14.5px] font-semibold text-[#a62639]">{c.residualTitle}</h3>
+          <p className="text-[14px] leading-[1.68] text-[#5e554a]">{c.residualBody}</p>
         </div>
       </div>
     </div>
@@ -715,7 +699,7 @@ export function HybridWeightSplitVisual({ runs, lang }: { runs: RunEntry[]; lang
 }
 
 /* -------------------------------------------------------------------------- */
-/* SLIDE 7: Self-Drawing Multi-Horizon Divergence Curves                      */
+/* SLIDE 7: Editorial Self-Drawing Multi-Horizon Divergence Curves            */
 /* -------------------------------------------------------------------------- */
 export function MiniHorizonDrawChart({ runs, lang }: { runs: RunEntry[]; lang: Lang }) {
   const c = COPY[lang].story.slide7;
@@ -738,11 +722,11 @@ export function MiniHorizonDrawChart({ runs, lang }: { runs: RunEntry[]; lang: L
   const yMax = Math.max(...vals) + 0.8;
 
   const width = 760;
-  const height = 240;
-  const padL = 52;
-  const padR = 92;
-  const padT = 22;
-  const padB = 38;
+  const height = 232;
+  const padL = 48;
+  const padR = 112;
+  const padT = 20;
+  const padB = 36;
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
 
@@ -752,117 +736,130 @@ export function MiniHorizonDrawChart({ runs, lang }: { runs: RunEntry[]; lang: L
   const yTicks = [2, 4, 6, 8].filter((t) => t >= yMin - 0.5 && t <= yMax + 0.5);
 
   return (
-    <div className="surface-card rounded-2xl p-5 space-y-4">
-      <div className="font-mono text-[11.5px] text-[#85858b]">{c.axisCaption}</div>
+    <div className="space-y-5">
+      <div className="paper-frame rounded-xl p-5 space-y-3">
+        <div className="text-[12px] text-[#7b7266]">{c.axisCaption}</div>
 
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-auto block select-none"
-        role="img"
-        aria-label={c.axisCaption}
-      >
-        {yTicks.map((tick) => {
-          const y = yScale(tick);
-          return (
-            <g key={tick}>
-              <line
-                x1={padL}
-                y1={y}
-                x2={width - padR}
-                y2={y}
-                stroke="rgba(237,237,237,0.07)"
-              />
-              <text
-                x={padL - 10}
-                y={y + 4}
-                textAnchor="end"
-                fill="#85858b"
-                fontSize="11"
-                fontFamily="IBM Plex Mono, monospace"
-              >
-                {tick.toFixed(0)}
-              </text>
-            </g>
-          );
-        })}
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="w-full h-auto block select-none"
+          role="img"
+          aria-label={c.axisCaption}
+        >
+          {yTicks.map((tick) => {
+            const y = yScale(tick);
+            return (
+              <g key={tick}>
+                <line
+                  x1={padL}
+                  y1={y}
+                  x2={width - padR}
+                  y2={y}
+                  stroke="rgba(31,27,22,0.09)"
+                />
+                <text
+                  x={padL - 10}
+                  y={y + 4}
+                  textAnchor="end"
+                  fill="#7b7266"
+                  fontSize="11"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {tick.toFixed(0)}
+                </text>
+              </g>
+            );
+          })}
 
-        {horizons.map((h) => {
-          const x = xScale(h * 5);
-          return (
-            <g key={h}>
-              <line
-                x1={x}
-                y1={padT}
-                x2={x}
-                y2={height - padB}
-                stroke="rgba(237,237,237,0.04)"
-              />
-              <text
-                x={x}
-                y={height - 12}
-                textAnchor="middle"
-                fill="#85858b"
-                fontSize="11"
-                fontFamily="IBM Plex Mono, monospace"
-              >
-                +{h * 5}m
-              </text>
-            </g>
-          );
-        })}
+          {horizons.map((h) => {
+            const x = xScale(h * 5);
+            return (
+              <g key={h}>
+                <line
+                  x1={x}
+                  y1={padT}
+                  x2={x}
+                  y2={height - padB}
+                  stroke="rgba(31,27,22,0.05)"
+                />
+                <text
+                  x={x}
+                  y={height - 10}
+                  textAnchor="middle"
+                  fill="#7b7266"
+                  fontSize="11"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  +{h * 5}m
+                </text>
+              </g>
+            );
+          })}
 
-        {selected.map((run, sIdx) => {
-          const meta = MODEL_META[run.role_key];
-          const pts = horizons.map((h) => ({
-            x: xScale(h * 5),
-            y: yScale(run.metrics_by_horizon[String(h)]?.mae ?? 0),
-            v: run.metrics_by_horizon[String(h)]?.mae ?? 0,
-          }));
-          const pathD = pts
-            .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-            .join(" ");
-          const last = pts[pts.length - 1];
-          const isDashed = run.role_key === "baseline_persistence";
-          const yLabelOffset =
-            run.role_key === "custom" ? -10 : run.role_key === "hybrid_fusion" ? 12 : 4;
+          {selected.map((run, sIdx) => {
+            const meta = MODEL_META[run.role_key];
+            const pts = horizons.map((h) => ({
+              x: xScale(h * 5),
+              y: yScale(run.metrics_by_horizon[String(h)]?.mae ?? 0),
+              v: run.metrics_by_horizon[String(h)]?.mae ?? 0,
+            }));
+            const pathD = pts
+              .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+              .join(" ");
+            const last = pts[pts.length - 1];
+            const isDashed = run.role_key === "baseline_persistence";
+            const yLabelOffset =
+              run.role_key === "custom"
+                ? -10
+                : run.role_key === "hybrid_fusion"
+                  ? 12
+                  : run.role_key === "framework"
+                    ? -6
+                    : 10;
 
-          return (
-            <g key={run.role_key}>
-              <path
-                d={pathD}
-                fill="none"
-                stroke={meta.color}
-                strokeWidth={run.role_key === "hybrid_fusion" ? 2.8 : isDashed ? 1.5 : 2}
-                strokeDasharray={isDashed ? "4 4" : undefined}
-                strokeLinecap="round"
-                className={isDashed ? undefined : "animate-draw-curve"}
-                style={isDashed ? { opacity: 0.6 } : { animationDelay: `${sIdx * 120}ms` }}
-              />
-              <circle
-                cx={last.x}
-                cy={last.y}
-                r={run.role_key === "hybrid_fusion" ? 4.5 : 3}
-                fill={meta.color}
-              />
-              <text
-                x={last.x + 10}
-                y={last.y + yLabelOffset}
-                fill={meta.color}
-                fontSize="11"
-                fontFamily="IBM Plex Mono, monospace"
-              >
-                {last.v.toFixed(2)} {run.role_key === "hybrid_fusion" ? "#1" : ""}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+            return (
+              <g key={run.role_key}>
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke={meta.color}
+                  strokeWidth={run.role_key === "hybrid_fusion" ? 2.6 : isDashed ? 1.4 : 2}
+                  strokeDasharray={isDashed ? "4 4" : undefined}
+                  strokeLinecap="round"
+                  className={isDashed ? undefined : "animate-draw-curve"}
+                  style={isDashed ? { opacity: 0.75 } : { animationDelay: `${sIdx * 110}ms` }}
+                />
+                <circle
+                  cx={last.x}
+                  cy={last.y}
+                  r={run.role_key === "hybrid_fusion" ? 4 : 3}
+                  fill={meta.color}
+                />
+                <text
+                  x={last.x + 10}
+                  y={last.y + yLabelOffset}
+                  fill={meta.color}
+                  fontSize="11"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {last.v.toFixed(2)}{" "}
+                  {run.role_key === "hybrid_fusion"
+                    ? "Hybrid"
+                    : run.role_key === "custom"
+                      ? "Custom"
+                      : run.role_key === "framework"
+                        ? "Framework"
+                        : "Persist"}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[rgba(237,237,237,0.07)] text-[13px] text-[#a1a1a6]">
-        <div className="surface-inset rounded-xl px-3.5 py-2.5">{c.shortNote}</div>
-        <div className="surface-inset rounded-xl px-3.5 py-2.5 border-l-2 border-l-[#e5a024]">
-          {c.longNote}
-        </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-[13.5px] leading-[1.6] text-[#5e554a]">
+        <p>{c.shortNote}</p>
+        <p className="text-[#1f1b16]">{c.longNote}</p>
       </div>
     </div>
   );

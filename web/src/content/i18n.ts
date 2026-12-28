@@ -7,6 +7,7 @@
 export type Lang = "id" | "en";
 
 export interface CopyBundle {
+  projectTitle: string;
   nav: {
     storyMode: string;
     techMode: string;
@@ -157,26 +158,27 @@ export interface CopyBundle {
 
 export const COPY: Record<Lang, CopyBundle> = {
   id: {
+    projectTitle: "Prediksi Kecepatan Lalu Lintas",
     nav: {
-      storyMode: "Cerita",
+      storyMode: "Ringkasan",
       techMode: "Teknis",
       github: "GitHub",
       slideOf: "dari",
       prev: "Sebelumnya",
       next: "Lanjut",
       skipToTech: "Langsung ke teknis",
-      backToStory: "Kembali ke mode cerita",
-      replayStory: "Ulangi cerita",
-      keyboardHint: "Pakai panah ← → di keyboard",
+      backToStory: "Kembali ke ringkasan",
+      replayStory: "Ulangi dari awal",
+      keyboardHint: "Gunakan panah ← → di keyboard",
     },
     story: {
       slide1: {
-        kicker: "FlowCast · Cerita Proyek",
+        kicker: "",
         headline: "Pernah kejebak macet tiba-tiba gak sih?",
         analogy:
           "Baru sepuluh menit lalu jalanan masih lancar, eh tau-tau di depan sudah padat merayap dan estimasi sampai meleset jauh. Masalahnya, banyak sistem prediksi masih cuma melihat kecepatan saat ini tanpa benar-benar membaca pola jam sibuk yang akan datang.",
         point:
-          "Lewat FlowCast, kami menguji tiga pendekatan untuk menebak kecepatan jalan 15 menit sampai 2 jam ke depan: pakai framework siap pakai, bikin model sendiri (custom), atau sistem framework yang diselipi model buatan sendiri (hybrid). Semuanya diadu di data dan aturan yang persis sama.",
+          "Di proyek ini, kami menguji tiga pendekatan untuk menebak kecepatan jalan 15 menit sampai 2 jam ke depan: pakai framework siap pakai, bikin model sendiri (custom), atau sistem framework yang diselipi model buatan sendiri (hybrid). Semuanya diadu di data dan aturan yang persis sama.",
         lanes: [
           "Framework · AutoTheta",
           "Custom · LightGBM",
@@ -184,7 +186,7 @@ export const COPY: Record<Lang, CopyBundle> = {
         ],
       },
       slide2: {
-        kicker: "Bab 01 · Data Jalan Asli",
+        kicker: "Data jalan asli",
         headline: "Semua angka diambil dari sensor jalan beneran, bukan data karangan.",
         analogy:
           "Supaya perbandingannya adil, ketiga model tidak boleh diuji pakai angka simulasi buatan sendiri. Kami mengambil rekaman kecepatan kendaraan tiap 5 menit dari sensor jalan tol nyata, sekaligus memetakan belasan ribu ruas jalan Jakarta dan menyiapkan pengambil data live untuk pemakaian lokal.",
@@ -195,16 +197,16 @@ export const COPY: Record<Lang, CopyBundle> = {
         stat3Label: "Kolektor live Jakarta siap jalan",
         stat3Sub: "Adapter resmi TomTom (gratis 2.500 req/hari) dan HERE v7",
         honestyNote:
-          "Biar transparan: skor adu model di cerita ini diukur di data 5-menit PEMS-BAY karena arsip terbuka Jakarta saat ini masih berupa ringkasan per sesi waktu. Jadi hasilnya bukan diklaim sebagai akurasi jalan Jakarta sebelum data live lokalnya terkumpul.",
+          "Biar transparan: skor adu model di sini diukur di data 5-menit PEMS-BAY karena arsip terbuka Jakarta saat ini masih berupa ringkasan per sesi waktu. Jadi hasilnya bukan diklaim sebagai akurasi jalan Jakarta sebelum data live lokalnya terkumpul.",
       },
       slide3: {
-        kicker: "Bab 02 · Aturan Main yang Adil",
+        kicker: "Aturan pengujian",
         headline: "Model tidak boleh mengintip kondisi jalan di masa depan.",
         analogy:
-          "Kesalahan paling sering saat bikin prediksi lalu lintas adalah mencampur data kemarin dan data besok secara acak. Hasilnya memang kelihatan bagus di kertas, tapi langsung kacau waktu dipakai beneran. Di FlowCast, garis waktunya dikunci ketat dari awal sampai akhir.",
-        trainLabel: "70% Data Belajar (Train)",
-        valLabel: "15% Penyetelan (Val)",
-        testLabel: "15% Uji Akhir (Test)",
+          "Kesalahan paling sering saat bikin prediksi lalu lintas adalah mencampur data kemarin dan data besok secara acak. Hasilnya memang kelihatan bagus di kertas, tapi langsung kacau waktu dipakai beneran. Di proyek ini, garis waktunya dikunci ketat dari awal sampai akhir.",
+        trainLabel: "Data Belajar (Train)",
+        valLabel: "Penyetelan (Val)",
+        testLabel: "Uji Akhir (Test)",
         rules: [
           "Urutan waktu dijaga ketat — 70% hari awal untuk belajar, 15% berikutnya untuk penyetelan, dan 15% hari terakhir murni untuk uji akhir.",
           "Bobot model Hybrid hanya boleh disetel di 15% data penyetelan dan tidak pernah menyentuh data uji akhir.",
@@ -212,7 +214,7 @@ export const COPY: Record<Lang, CopyBundle> = {
         ],
       },
       slide4: {
-        kicker: "Bab 03 · Tiga Pendekatan Model",
+        kicker: "Tiga pendekatan",
         headline: "Pakai framework jadi, bikin sendiri, atau gabungkan keduanya?",
         analogy:
           "Banyak proyek berhenti di satu model saja tanpa tahu apakah bikin sendiri benar-benar lebih bagus daripada memakai library siap pakai. Di repo ini, ketiga pendekatan itu dipasang berdampingan di jalur data yang persis sama.",
@@ -241,7 +243,7 @@ export const COPY: Record<Lang, CopyBundle> = {
         ],
       },
       slide5: {
-        kicker: "Bab 04 · Hasil Pengujian",
+        kicker: "Hasil pengujian",
         headline: "Hybrid Fusion menang tipis, tapi Custom paling kencang dan hemat.",
         winnerSub: "Rata-rata meleset cuma 3,576 km/h — 34,3% lebih akurat dibanding memakai Framework saja.",
         runnerSub: "Model Custom murni hanya selisih 0,004 km/h, tetapi waktu jawabnya 2,5× lebih cepat saat dipakai.",
@@ -250,21 +252,21 @@ export const COPY: Record<Lang, CopyBundle> = {
           "Fakta menariknya: pembanding sederhana berupa rata-rata kecepatan per jam (Historical Mean) justru mengalahkan Framework AutoTheta. Model yang terdengar canggih belum tentu menang kalau tidak membaca pola jam sibuk.",
       },
       slide6: {
-        kicker: "Bab 05 · Dua Strategi Hybrid",
+        kicker: "Dua strategi hybrid",
         headline: "Sama-sama Hybrid, tapi cara menyelipkan modelnya sangat menentukan hasil.",
         analogy:
           "Awalnya kami menduga semua bentuk penggabungan framework dan custom pasti otomatis lebih bagus. Ternyata setelah diuji di data nyata, hanya satu strategi yang berhasil naik ke peringkat pertama, sementara strategi lainnya justru turun ke posisi terakhir.",
-        fusionTitle: "Hybrid Fusion · Peringkat #1 (3,576 km/h)",
+        fusionTitle: "Hybrid Fusion — Peringkat #1 (3,576 km/h)",
         fusionBody:
           "Sistem mencari porsi gabungan paling pas di data validasi, dan hasilnya memberi 98,64% bobot ke Custom plus 1,36% ke Framework. Campuran kecil ini cukup menahan kesalahan ekstrem tanpa merusak ketajaman model Custom.",
-        residualTitle: "Hybrid Residual · Peringkat #6 (5,832 km/h)",
+        residualTitle: "Hybrid Residual — Peringkat #6 (5,832 km/h)",
         residualBody:
           "Di sini model Custom diminta khusus menebak seberapa besar kesalahan Framework. Masalahnya, pola error Framework berubah saat arus hari kerja berganti akhir pekan, sehingga koreksinya ikut meleset (overfit).",
         weightCustom: "Porsi Custom",
         weightFramework: "Porsi Framework",
       },
       slide7: {
-        kicker: "Bab 06 · Jarak Waktu Prediksi",
+        kicker: "Jarak waktu prediksi",
         headline: "Menebak 15 menit ke depan masih dekat. Di 2 jam baru kelihatan bedanya.",
         analogy:
           "Kalau jalanan sekarang sedang lancar di 100 km/h, 15 menit lagi besar kemungkinan kondisinya belum berubah jauh. Tantangan sebenarnya baru muncul di 1 sampai 2 jam ke depan, saat jalanan mulai masuk jam sibuk atau tiba-tiba melambat.",
@@ -274,7 +276,7 @@ export const COPY: Record<Lang, CopyBundle> = {
         axisCaption: "Perubahan rata-rata error (MAE km/h) dari +15 menit sampai +120 menit ke depan",
       },
       slide8: {
-        kicker: "Bab 07 · Ringkasan Pilihan",
+        kicker: "Ringkasan pilihan",
         headline: "Jadi, pendekatan mana yang paling masuk akal dipakai?",
         summary:
           "Hasil eksperimen menunjukkan tidak ada satu model yang unggul di semua sisi. Pilihan terbaik tetap bergantung pada prioritas sistem yang mau dibangun:",
@@ -301,7 +303,7 @@ export const COPY: Record<Lang, CopyBundle> = {
       },
     },
     tech: {
-      eyebrow: "Mode Teknis Lengkap · FlowCast Benchmark & Arsitektur",
+      eyebrow: "Dokumentasi Teknis & Hasil Benchmark",
       title: "Bedah teknis menyeluruh",
       subtitle:
         "Seluruh isi repository tanpa ada yang dilewati: pipeline data, arsitektur 4 grup model, uji statistik berpasangan, grafik prediksi nyata, dan cara reproduksi.",
@@ -449,26 +451,27 @@ export const COPY: Record<Lang, CopyBundle> = {
   },
 
   en: {
+    projectTitle: "Traffic Speed Forecast Benchmark",
     nav: {
-      storyMode: "Story",
+      storyMode: "Overview",
       techMode: "Technical",
       github: "GitHub",
       slideOf: "of",
       prev: "Back",
       next: "Next",
-      skipToTech: "Skip to technical",
-      backToStory: "Back to story mode",
-      replayStory: "Replay story",
+      skipToTech: "Jump to technical",
+      backToStory: "Back to overview",
+      replayStory: "Start over",
       keyboardHint: "Use ← → arrow keys",
     },
     story: {
       slide1: {
-        kicker: "FlowCast · Project Story",
+        kicker: "",
         headline: "Ever get stuck in sudden traffic out of nowhere?",
         analogy:
           "Ten minutes ago the road was wide open, and suddenly everything grinds to a crawl while your ETA slips further behind. Most basic forecasts only react to current speed instead of reading the rush-hour shifts building ahead.",
         point:
-          "FlowCast tests three ways to forecast road speed 15 minutes to 2 hours ahead: a ready-made framework, a custom model built from scratch, and a hybrid that embeds our custom model inside the framework — all evaluated under identical data and rules.",
+          "In this project, we test three ways to forecast road speed 15 minutes to 2 hours ahead: a ready-made framework, a custom model built from scratch, and a hybrid that embeds our custom model inside the framework — all evaluated under identical data and rules.",
         lanes: [
           "Framework · AutoTheta",
           "Custom · LightGBM",
@@ -476,7 +479,7 @@ export const COPY: Record<Lang, CopyBundle> = {
         ],
       },
       slide2: {
-        kicker: "Chapter 01 · Real Road Data",
+        kicker: "Real road data",
         headline: "Built on real highway sensors, never synthetic numbers.",
         analogy:
           "For a fair comparison, none of the models are tested on made-up traffic simulations. We run the benchmark on real 5-minute highway speed readings, while mapping thousands of real Jakarta road segments and preparing live collectors for local use.",
@@ -490,13 +493,13 @@ export const COPY: Record<Lang, CopyBundle> = {
           "To be fully transparent: the benchmark scores here come from PEMS-BAY 5-minute sensor readings because open Jakarta archives are aggregated into daily time blocks. We never claim these numbers as Jakarta accuracy until live local data accumulates.",
       },
       slide3: {
-        kicker: "Chapter 02 · Fair Evaluation Rules",
+        kicker: "Evaluation rules",
         headline: "No model is allowed to see future road conditions.",
         analogy:
-          "The easiest way to get misleading traffic results is shuffling past and future hours together. Accuracy looks great on paper, then falls apart in real use. FlowCast locks the timeline strictly from start to finish.",
-        trainLabel: "70% Training (Train)",
-        valLabel: "15% Tuning (Val)",
-        testLabel: "15% Final Test (Test)",
+          "The easiest way to get misleading traffic results is shuffling past and future hours together. Accuracy looks great on paper, then falls apart in real use. This pipeline locks the timeline strictly from start to finish.",
+        trainLabel: "Training (Train)",
+        valLabel: "Tuning (Val)",
+        testLabel: "Final Test (Test)",
         rules: [
           "Strict time order — the first 70% trains the models, the next 15% tunes settings, and the final 15% is held back strictly for final evaluation.",
           "Hybrid ensemble weights are tuned only on the 15% validation slice and never touch the final test days.",
@@ -504,7 +507,7 @@ export const COPY: Record<Lang, CopyBundle> = {
         ],
       },
       slide4: {
-        kicker: "Chapter 03 · Three Approaches",
+        kicker: "Three approaches",
         headline: "Ready-made framework, custom model, or a hybrid of both?",
         analogy:
           "Many projects stop at one model without proving whether custom engineering actually beats an off-the-shelf library. This repository runs all three approaches side-by-side on the exact same pipeline.",
@@ -533,7 +536,7 @@ export const COPY: Record<Lang, CopyBundle> = {
         ],
       },
       slide5: {
-        kicker: "Chapter 04 · Benchmark Results",
+        kicker: "Benchmark results",
         headline: "Hybrid Fusion takes #1, while Custom leads on speed and efficiency.",
         winnerSub: "Average miss of just 3.576 km/h — 34.3% more accurate than using the Framework alone.",
         runnerSub: "Pure Custom trails by only 0.004 km/h while responding 2.5× faster at inference.",
@@ -542,21 +545,21 @@ export const COPY: Record<Lang, CopyBundle> = {
           "Notable finding: a simple hourly average baseline (Historical Mean) beats the AutoTheta framework. A heavier model never wins automatically if it misses daily commute cycles.",
       },
       slide6: {
-        kicker: "Chapter 05 · Two Hybrid Strategies",
+        kicker: "Two hybrid strategies",
         headline: "Both are Hybrid, yet how you combine them changes the outcome completely.",
         analogy:
           "It is easy to assume combining a framework with a custom model will always improve accuracy. Tested on real data, one integration strategy climbed to first place while the other dropped to last.",
-        fusionTitle: "Hybrid Fusion · Rank #1 (3.576 km/h)",
+        fusionTitle: "Hybrid Fusion — Rank #1 (3.576 km/h)",
         fusionBody:
           "The system optimizes blend weights strictly on validation data, landing on 98.64% Custom plus 1.36% Framework. That small anchor trims extreme misses without diluting Custom precision.",
-        residualTitle: "Hybrid Residual · Rank #6 (5.832 km/h)",
+        residualTitle: "Hybrid Residual — Rank #6 (5.832 km/h)",
         residualBody:
           "Here the Custom model specifically predicts how much the Framework will miss. When traffic shifts from weekday rush hour to weekend flow, those residual corrections overshoot (overfit).",
         weightCustom: "Custom weight",
         weightFramework: "Framework weight",
       },
       slide7: {
-        kicker: "Chapter 06 · 15 Minutes vs 2 Hours",
+        kicker: "Forecast horizon",
         headline: "15 minutes ahead stays close. Two hours out exposes the real gap.",
         analogy:
           "When traffic moves smoothly at 100 km/h right now, conditions 15 minutes later usually look similar. The real test hits one to two hours ahead, right as commute peaks build or congestion breaks out.",
@@ -566,7 +569,7 @@ export const COPY: Record<Lang, CopyBundle> = {
         axisCaption: "Average error curve (MAE km/h) from +15 minutes out to +120 minutes ahead",
       },
       slide8: {
-        kicker: "Chapter 07 · Practical Takeaway",
+        kicker: "Practical takeaway",
         headline: "So which approach makes the most sense to use?",
         summary:
           "No single model wins every trade-off. The right pick depends on what matters most in your deployment:",
@@ -593,7 +596,7 @@ export const COPY: Record<Lang, CopyBundle> = {
       },
     },
     tech: {
-      eyebrow: "Technical Deep Dive · FlowCast Architecture & Benchmark",
+      eyebrow: "Technical Documentation & Benchmark Results",
       title: "Complete technical breakdown",
       subtitle:
         "Everything inside the repository with nothing skipped: data pipeline, 4-group benchmark, paired statistical tests, actual-vs-forecast inspector, and reproducibility.",

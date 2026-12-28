@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #141415;
-  --bg-card: #19191b;
-  --bg-raised: #232325;
-  --hairline: rgba(237, 237, 237, 0.08);
-  --hairline-strong: rgba(237, 237, 237, 0.15);
-  --text-primary: #ededed;
-  --text-secondary: #a1a1a6;
-  --text-muted: #85858b;
-  --accent-hybrid: #e5a024;
-  --accent-custom: #ededed;
-  --accent-framework: #5ea3c9;
-  --accent-residual: #d47276;
-  --positive: #4cc38a;
-  --negative: #e5484d;
+  --bg-page: #f7f4ee;
+  --bg-paper: #fdfbf7;
+  --bg-raised: #efe9df;
+  --hairline: rgba(31, 27, 22, 0.11);
+  --hairline-strong: rgba(31, 27, 22, 0.2);
+  --text-primary: #1f1b16;
+  --text-secondary: #5e554a;
+  --text-muted: #7b7266;
+  --ink-hybrid: #b84314;
+  --ink-custom: #1f1b16;
+  --ink-framework: #1b5e8a;
+  --ink-residual: #a62639;
+  --positive: #15803d;
+  --negative: #b91c1c;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -26,7 +26,7 @@
 
   html,
   body {
-    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-page);
     color: var(--text-primary);
   }
@@ -34,35 +34,40 @@
   code,
   pre,
   .font-mono {
-    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
+}
+
+.font-display {
+  font-family: "Newsreader", Georgia, Cambria, serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.surface-card {
-  background-color: var(--bg-card);
+.paper-frame {
+  background-color: var(--bg-paper);
   border: 1px solid var(--hairline);
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
 }
 
-.surface-inset {
-  background-color: #141415;
-  border: 1px solid rgba(237, 237, 237, 0.07);
+.paper-inset {
+  background-color: var(--bg-raised);
+  border: 1px solid rgba(31, 27, 22, 0.08);
 }
 
 .focus-ring:focus-visible {
-  outline: 2px solid var(--accent-hybrid);
+  outline: 2px solid var(--ink-hybrid);
   outline-offset: 2px;
 }
 
-/* Motion graphics keyframes — transform & opacity only, single ease-out curve */
+/* Purposeful editorial motion — transform & opacity only, single ease-out curve */
 @keyframes slideEnter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -71,7 +76,7 @@
 }
 
 .slide-enter {
-  animation: slideEnter 360ms var(--ease-out) both;
+  animation: slideEnter 320ms var(--ease-out) both;
 }
 
 @keyframes dashFlow {
@@ -85,7 +90,7 @@
 
 .animate-dash-flow {
   stroke-dasharray: 6 6;
-  animation: dashFlow 1.6s linear infinite;
+  animation: dashFlow 1.8s linear infinite;
 }
 
 @keyframes drawCurve {
@@ -100,7 +105,7 @@
 .animate-draw-curve {
   stroke-dasharray: 1000;
   stroke-dashoffset: 1000;
-  animation: drawCurve 1100ms var(--ease-out) forwards;
+  animation: drawCurve 1050ms var(--ease-out) forwards;
 }
 
 @keyframes lanePulse {
@@ -121,7 +126,7 @@
 }
 
 .lane-pulse {
-  animation: lanePulse 3.6s linear infinite;
+  animation: lanePulse 3.8s linear infinite;
 }
 
 @keyframes barGrow {
@@ -135,16 +140,16 @@
 
 .bar-grow {
   transform-origin: left center;
-  animation: barGrow 700ms var(--ease-out) both;
+  animation: barGrow 650ms var(--ease-out) both;
 }
 
-/* Isometric 3D Road Deck */
+/* Isometric 3D Road Slab */
 .road-deck-stage {
   perspective: 960px;
 }
 
 .road-deck-plane {
-  transform: rotateX(48deg) rotateZ(-20deg);
+  transform: rotateX(48deg) rotateZ(-18deg);
   transform-style: preserve-3d;
 }
 
