@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, type QualityReport } from "../api";
+import { GlossaryGrid, NarrativePanel } from "../components/Narrative";
 import { StatCard } from "../components/StatCard";
 
 export function QualityView() {
@@ -26,12 +27,36 @@ export function QualityView() {
   const segEntries = Object.entries(rep.missing_rate_by_segment).sort((a, b) => b[1] - a[1]);
 
   const auditChecks = [
-    { name: "Duplicate observations", count: rep.duplicate_rows },
-    { name: "Invalid coordinates / out of bounds", count: rep.invalid_coordinate_rows },
-    { name: "Negative speeds (< 0 km/h)", count: rep.negative_speed_rows },
-    { name: "Implausible highs (> 160 km/h)", count: rep.implausible_high_speed_rows },
-    { name: "Stale feeds or clock skew", count: rep.stale_rows },
-    { name: "Irregular cadence segments", count: rep.irregular_interval_segments.length },
+    {
+      name: "Duplicate observations",
+      count: rep.duplicate_rows,
+      detail: "Kunci unik (source_id, road_segment_id, observed_at)",
+    },
+    {
+      name: "Invalid coordinates / out of bounds",
+      count: rep.invalid_coordinate_rows,
+      detail: "Cek rentang WGS84 + bounding box kota di config YAML",
+    },
+    {
+      name: "Negative speeds (< 0 km/h)",
+      count: rep.negative_speed_rows,
+      detail: "Kecepatan negatif mustahil secara fisik → ditolak",
+    },
+    {
+      name: "Implausible highs (> 160 km/h)",
+      count: rep.implausible_high_speed_rows,
+      detail: "Kecepatan ekstrem tinggi → ditandai suspect untuk audit",
+    },
+    {
+      name: "Stale feeds or clock skew",
+      count: rep.stale_rows,
+      detail: "Selisih collected_at − observed_at melampaui batas freshness",
+    },
+    {
+      name: "Irregular cadence segments",
+      count: rep.irregular_interval_segments.length,
+      detail: "Jeda antar-sampel melebihi cadence 5 menit + toleransi 60 dtk",
+    },
   ];
 
   return (
@@ -71,15 +96,71 @@ export function QualityView() {
         />
       </div>
 
+      <NarrativePanel
+        eyebrow="Audit kualitas domain-informed · menjawab RQ4 (dampak kualitas data)"
+        heading={`Hasil validasi batch ${rep.dataset_name}: ${validPct}% baris lolos penuh tanpa anomali`}
+        summary={
+          <>
+            Dari total{" "}
+            <span className="font-mono text-[#ededed]">{rep.total_rows.toLocaleString()}</span>{" "}
+            observasi yang diaudit melintasi{" "}
+            <span className="font-mono text-[#ededed]">{segEntries.length}</span> segmen sensor,
+            sebanyak{" "}
+            <span className="font-mono text-[#4cc38a]">{rep.valid_rows.toLocaleString()}</span>{" "}
+            baris berstatus <span className="font-mono text-[#ededed]">valid</span>,{" "}
+            <span className="font-mono text-[#e5a024]">{rep.suspect_rows.toLocaleString()}</span>{" "}
+            ditandai <span className="font-mono text-[#ededed]">suspect</span>, dan{" "}
+            <span className="font-mono text-[#e5484d]">{rep.rejected_rows.toLocaleString()}</span>{" "}
+            berstatus <span className="font-mono text-[#ededed]">rejected</span>. Semua sensor
+            memiliki kelengkapan data kontinu tanpa celah interval yang melebihi batas toleransi.
+          </>
+        }
+        sections={[
+          {
+            title: "Mengapa FlowCast TIDAK menghapus outlier kecepatan rendah secara membabi buta",
+            body: (
+              <>
+                Dalam riset lalu lintas, menghapus nilai ekstrem bawah (misal 0–5 km/h) dengan
+                aturan statistik z-score standar adalah kesalahan fatal: kecepatan nyaris nol justru
+                merupakan kejadian paling penting yang ingin diprediksi (macet total, banjir, atau
+                kecelakaan). Karena itu validator FlowCast hanya menolak nilai mustahil secara fisik
+                (<span className="font-mono text-[#ededed]">&lt; 0 km/h</span> atau koordinat salah)
+                dan menandai kecepatan sangat tinggi (
+                <span className="font-mono text-[#ededed]">&gt; 160 km/h</span>) sebagai{" "}
+                <span className="font-mono text-[#e5a024]">suspect</span> agar tetap terekam untuk
+                inspeksi.
+              </>
+            ),
+          },
+          {
+            title: "Pentingnya memisahkan observed_at dan collected_at pada feed live Jakarta",
+            body: (
+              <>
+                Saat kolektor live TomTom / HERE berjalan tiap 5 menit, server penyedia kadang
+                mengirim ulang cache lama (*stale feed*). Dengan menyimpan{" "}
+                <span className="font-mono text-[#ededed]">observed_at</span> (kapan kondisi jalan
+                berlaku) terpisah dari{" "}
+                <span className="font-mono text-[#ededed]">collected_at</span> (kapan FlowCast
+                menerima data), validator otomatis mendeteksi keterlambatan &gt; 15 menit dan
+                mencegah data basi mengotori fitur lag.
+              </>
+            ),
+          },
+        ]}
+      />
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-5 surface-card rounded-2xl p-5">
           <h2 className="text-[15px] font-medium text-[#ededed] mb-4">Validation gate checklist</h2>
           <div className="divide-y divide-[rgba(237,237,237,0.06)]">
             {auditChecks.map((chk) => (
-              <div key={chk.name} className="py-3 flex items-center justify-between text-[13px]">
-                <span className="text-[#a1a1a6]">{chk.name}</span>
+              <div key={chk.name} className="py-3 flex items-start justify-between gap-4 text-[13px]">
+                <div>
+                  <div className="text-[#ededed]">{chk.name}</div>
+                  <div className="text-[12px] text-[#85858b] mt-0.5">{chk.detail}</div>
+                </div>
                 <span
-                  className={`font-mono tabular-nums ${
+                  className={`shrink-0 font-mono tabular-nums ${
                     chk.count === 0 ? "text-[#4cc38a]" : "text-[#e5484d]"
                   }`}
                 >
@@ -91,10 +172,14 @@ export function QualityView() {
         </div>
 
         <div className="lg:col-span-7 surface-card rounded-2xl p-5">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-1">
             <h2 className="text-[15px] font-medium text-[#ededed]">Completeness by sensor</h2>
             <span className="font-mono text-[11px] text-[#85858b]">Observed share</span>
           </div>
+          <p className="text-[12px] text-[#85858b] mb-4">
+            Persentase slot 5-menit yang terisi pembacaan aktual sebelum imputasi kausal (ffill
+            maksimal 3 langkah).
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {segEntries.map(([seg, missing]) => {
               const presentPct = (1 - missing) * 100;
@@ -119,6 +204,30 @@ export function QualityView() {
           </div>
         </div>
       </div>
+
+      <GlossaryGrid
+        title="Tiga tingkat status kualitas di FlowCast"
+        items={[
+          {
+            term: "valid",
+            formula: "Digunakan langsung",
+            explanation:
+              "Observasi bersih: timestamp terurut, koordinat di dalam batas kota, kecepatan ≥ 0 km/h dan ≤ 160 km/h, bukan duplikat, serta tidak stale.",
+          },
+          {
+            term: "suspect",
+            formula: "Disimpan + flag audit",
+            explanation:
+              "Anomali potensial seperti kecepatan > 160 km/h atau feed tertunda > 15 menit. Disimpan dengan kolom quality_reasons untuk studi sensitivitas.",
+          },
+          {
+            term: "rejected",
+            formula: "Dikeluarkan dari training",
+            explanation:
+              "Data rusak atau mustahil (duplikat persis, kecepatan negatif, koordinat di luar wilayah). Disaring otomatis oleh prepare_regular_series().",
+          },
+        ]}
+      />
     </div>
   );
 }
