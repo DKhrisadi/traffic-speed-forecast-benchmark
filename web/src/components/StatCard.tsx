@@ -8,17 +8,17 @@ interface StatCardProps {
 export function StatCard({ label, value, delta, deltaTone = "neutral" }: StatCardProps) {
   const deltaColor =
     deltaTone === "positive"
-      ? "text-[#15803d]"
+      ? "text-[#4cc38a]"
       : deltaTone === "negative"
-        ? "text-[#b91c1c]"
+        ? "text-[#e5484d]"
         : deltaTone === "accent"
-          ? "text-[#b84314]"
-          : "text-[#7b7266]";
+          ? "text-[#e5a024]"
+          : "text-[#85858b]";
 
   return (
     <div className="space-y-1.5">
-      <span className="text-[12.5px] text-[#7b7266]">{label}</span>
-      <div className="font-display text-[32px] leading-none font-medium tracking-[-0.02em] text-[#1f1b16] tabular-nums">
+      <span className="text-[12.5px] text-[#85858b]">{label}</span>
+      <div className="font-display text-[32px] leading-none font-medium tracking-[-0.02em] text-[#ededed] tabular-nums">
         {value}
       </div>
       <div className={`font-mono text-[11.5px] leading-4 tabular-nums ${deltaColor}`}>{delta}</div>

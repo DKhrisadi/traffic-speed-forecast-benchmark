@@ -68,13 +68,13 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
           <button
             type="button"
             onClick={onBackToStory}
-            className="focus-ring inline-flex items-center gap-1.5 text-[13px] text-[#5e554a] hover:text-[#1f1b16] transition-colors duration-150 cursor-pointer"
+            className="focus-ring inline-flex items-center gap-1.5 text-[13px] text-[#a1a1a6] hover:text-[#ededed] transition-colors duration-150 cursor-pointer"
           >
             <ArrowLeft size={14} strokeWidth={1.5} />
             <span>{copy.nav.backToStory}</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-4 text-[12.5px] text-[#7b7266]">
+          <div className="flex flex-wrap items-center gap-4 text-[12.5px] text-[#85858b]">
             {(
               [
                 ["#tech-arch", lang === "id" ? "Arsitektur" : "Architecture"],
@@ -86,7 +86,7 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
               <a
                 key={href}
                 href={href}
-                className="focus-ring hover:text-[#1f1b16] transition-colors duration-150"
+                className="focus-ring hover:text-[#ededed] transition-colors duration-150"
               >
                 {label}
               </a>
@@ -95,14 +95,14 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
         </div>
 
         <div className="max-w-[760px] space-y-2.5">
-          <h1 className="font-display text-[36px] sm:text-[46px] leading-[1.06] font-medium tracking-[-0.02em] text-[#1f1b16]">
+          <h1 className="font-display text-[36px] sm:text-[46px] leading-[1.06] font-medium tracking-[-0.02em] text-[#ededed]">
             {t.title}
           </h1>
-          <p className="text-[15.5px] leading-[1.68] text-[#5e554a]">{t.subtitle}</p>
+          <p className="text-[15.5px] leading-[1.68] text-[#a1a1a6]">{t.subtitle}</p>
         </div>
 
         {/* Open 4-column stat strip — zero boxed cards */}
-        <div className="border-y border-[rgba(31,27,22,0.14)] py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[rgba(31,27,22,0.12)]">
+        <div className="border-y border-[rgba(237,237,237,0.1)] py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-[rgba(237,237,237,0.09)]">
           <div className="lg:pr-6">
             <StatCard
               label={lang === "id" ? "Error terendah (MAE)" : "Lowest error (MAE)"}
@@ -150,35 +150,33 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
 
       {/* SECTION 01: REPOSITORY ARCHITECTURE & DATA INTEGRITY */}
       <section id="tech-arch" className="space-y-6">
-        <div className="space-y-1.5">
-          <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.015em] text-[#1f1b16]">
-            {t.sections.architecture}
-          </h2>
-        </div>
+        <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.015em] text-[#ededed]">
+          {t.sections.architecture}
+        </h2>
 
-        {/* Clean 2x2 editorial grid with hairlines — no dark rounded cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 border-t border-[rgba(31,27,22,0.14)] pt-6">
+        {/* Open 2x2 editorial grid with hairlines — no dark rounded card soup */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 border-t border-[rgba(237,237,237,0.1)] pt-6">
           {t.repoLayers.map((layer) => (
-            <div key={layer.stage} className="space-y-2 pb-5 border-b border-[rgba(31,27,22,0.09)]">
+            <div key={layer.stage} className="space-y-2 pb-5 border-b border-[rgba(237,237,237,0.07)]">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-[15px] font-semibold text-[#1f1b16]">{layer.stage}</h3>
-                <code className="text-[11.5px] text-[#b84314]">{layer.module}</code>
+                <h3 className="text-[15px] font-semibold text-[#ededed]">{layer.stage}</h3>
+                <code className="text-[11.5px] text-[#e5a024]">{layer.module}</code>
               </div>
-              <p className="text-[13.5px] leading-[1.68] text-[#5e554a]">{layer.summary}</p>
+              <p className="text-[13.5px] leading-[1.68] text-[#a1a1a6]">{layer.summary}</p>
             </div>
           ))}
         </div>
 
         {/* Data Honesty editorial note */}
-        <div className="border-l-2 border-[#1b5e8a] pl-5 py-1 space-y-1.5 max-w-[86ch]">
+        <div className="border-l-2 border-[#5ea3c9] pl-5 py-1 space-y-1.5 max-w-[86ch]">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-[14.5px] font-semibold text-[#1f1b16]">{t.dataHonestyTitle}</h3>
-            <span className="font-mono text-[11px] text-[#7b7266]">
+            <h3 className="text-[14.5px] font-semibold text-[#ededed]">{t.dataHonestyTitle}</h3>
+            <span className="font-mono text-[11px] text-[#85858b]">
               PEMS-BAY ({data.dataset.source_doi}) · Jakarta (
               {data.jakarta_context.doi ?? "10.5281/zenodo.18650760"})
             </span>
           </div>
-          <p className="text-[13.5px] leading-[1.68] text-[#5e554a]">{t.dataHonestyBody}</p>
+          <p className="text-[13.5px] leading-[1.68] text-[#a1a1a6]">{t.dataHonestyBody}</p>
         </div>
       </section>
 
@@ -186,13 +184,13 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
       <section id="tech-bench" className="space-y-6">
         <div className="flex flex-wrap lg:flex-nowrap items-end justify-between gap-4">
           <div className="space-y-2 max-w-[72ch]">
-            <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.015em] text-[#1f1b16]">
+            <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.015em] text-[#ededed]">
               {t.sections.benchmark}
             </h2>
-            <p className="text-[14.5px] leading-[1.65] text-[#5e554a]">{t.benchmarkIntro}</p>
+            <p className="text-[14.5px] leading-[1.65] text-[#a1a1a6]">{t.benchmarkIntro}</p>
           </div>
 
-          <div className="shrink-0 inline-flex p-0.5 rounded-lg bg-[#efe9df] border border-[rgba(31,27,22,0.1)]">
+          <div className="shrink-0 inline-flex p-0.5 rounded-lg bg-[#19191b] border border-[rgba(237,237,237,0.09)]">
             {(["mae", "rmse", "wape"] as const).map((m) => (
               <button
                 key={m}
@@ -200,8 +198,8 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                 onClick={() => setMetric(m)}
                 className={`focus-ring h-8 px-3.5 rounded-md font-mono text-[12px] transition-colors duration-150 cursor-pointer ${
                   metric === m
-                    ? "bg-[#fdfbf7] text-[#1f1b16] font-medium shadow-[0_1px_2px_rgba(31,27,22,0.06)]"
-                    : "text-[#7b7266] hover:text-[#1f1b16]"
+                    ? "bg-[#27272a] text-[#ededed] font-medium"
+                    : "text-[#85858b] hover:text-[#ededed]"
                 }`}
               >
                 {m.toUpperCase()}
@@ -215,12 +213,12 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
           <div className="lg:col-span-8 paper-frame rounded-xl p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 mb-4">
-                <p className="text-[12.5px] text-[#7b7266]">{t.horizonCaption}</p>
+                <p className="text-[12.5px] text-[#85858b]">{t.horizonCaption}</p>
                 {selectedRole && (
                   <button
                     type="button"
                     onClick={() => setSelectedRole(null)}
-                    className="focus-ring shrink-0 text-[12px] text-[#5e554a] hover:text-[#1f1b16] px-2.5 py-1 rounded bg-[#efe9df] cursor-pointer"
+                    className="focus-ring shrink-0 text-[12px] text-[#a1a1a6] hover:text-[#ededed] px-2.5 py-1 rounded bg-[#232325] cursor-pointer"
                   >
                     {lang === "id" ? "Tampilkan semua" : "Show all"}
                   </button>
@@ -240,10 +238,10 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
           <div className="lg:col-span-4 paper-frame rounded-xl p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-1">
-                <h3 className="text-[15px] font-semibold text-[#1f1b16]">{t.latencyTitle}</h3>
-                <span className="font-mono text-[11px] text-[#7b7266]">ms</span>
+                <h3 className="text-[15px] font-semibold text-[#ededed]">{t.latencyTitle}</h3>
+                <span className="font-mono text-[11px] text-[#85858b]">ms</span>
               </div>
-              <p className="text-[12px] text-[#7b7266] mb-5">{t.latencySub}</p>
+              <p className="text-[12px] text-[#85858b] mb-5">{t.latencySub}</p>
 
               <div className="space-y-4">
                 {ranked.map((r) => {
@@ -252,12 +250,12 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                   return (
                     <div key={r.role_key}>
                       <div className="flex items-center justify-between text-[13px] mb-1.5">
-                        <span className="text-[#1f1b16]">{meta.shortLabel}</span>
-                        <span className="font-mono text-[12px] text-[#5e554a] tabular-nums">
+                        <span className="text-[#ededed]">{meta.shortLabel}</span>
+                        <span className="font-mono text-[12px] text-[#a1a1a6] tabular-nums">
                           {r.operational.infer_p95_ms.toFixed(1)} ms
                         </span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-[#efe9df] overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-[#232325] overflow-hidden">
                         <div
                           className="h-full rounded-full"
                           style={{ width: `${pct}%`, backgroundColor: meta.color }}
@@ -273,15 +271,15 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
 
         {/* Full 6-Model Statistical Table */}
         <div className="paper-frame rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[rgba(31,27,22,0.1)] space-y-1">
-            <h3 className="text-[15px] font-semibold text-[#1f1b16]">{t.tableTitle}</h3>
-            <p className="text-[12.5px] text-[#7b7266]">{t.tableSub}</p>
+          <div className="px-5 py-4 border-b border-[rgba(237,237,237,0.08)] space-y-1">
+            <h3 className="text-[15px] font-semibold text-[#ededed]">{t.tableTitle}</h3>
+            <p className="text-[12.5px] text-[#85858b]">{t.tableSub}</p>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[rgba(31,27,22,0.1)] text-[11.5px] text-[#7b7266] bg-[#f7f4ee]/60">
+                <tr className="border-b border-[rgba(237,237,237,0.08)] text-[11.5px] text-[#85858b]">
                   <th className="py-3 pl-5 pr-3 font-medium">{t.tableHeaders.model}</th>
                   <th className="py-3 px-2.5 font-medium">{t.tableHeaders.approach}</th>
                   <th className="py-3 px-2.5 font-medium text-right">{t.tableHeaders.mae}</th>
@@ -294,7 +292,7 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                   <th className="py-3 pl-2.5 pr-5 font-medium text-right">{t.tableHeaders.vsFw}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[rgba(31,27,22,0.08)] text-[12.5px]">
+              <tbody className="divide-y divide-[rgba(237,237,237,0.06)] text-[12.5px]">
                 {ranked.map((r) => {
                   const meta = MODEL_META[r.role_key];
                   const comp = compVsFw.get(r.experiment_id);
@@ -308,7 +306,7 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                       key={r.role_key}
                       onClick={() => setSelectedRole(isSelected ? null : r.role_key)}
                       className={`cursor-pointer transition-colors duration-150 ${
-                        isSelected ? "bg-[#efe9df]" : "hover:bg-[#f7f4ee]"
+                        isSelected ? "bg-[#232325]" : "hover:bg-[#1e1e21]"
                       }`}
                     >
                       <td className="py-3.5 pl-5 pr-3">
@@ -317,43 +315,43 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                             className="w-2.5 h-0.5 shrink-0"
                             style={{ backgroundColor: meta.color }}
                           />
-                          <span className="text-[#1f1b16] font-medium whitespace-nowrap">
+                          <span className="text-[#ededed] font-medium whitespace-nowrap">
                             {meta.shortLabel}
                           </span>
                         </span>
                       </td>
-                      <td className="py-3.5 px-2.5 text-[#5e554a]">{meta.category}</td>
-                      <td className="py-3.5 px-2.5 text-right font-mono text-[#1f1b16] font-medium tabular-nums">
+                      <td className="py-3.5 px-2.5 text-[#a1a1a6]">{meta.category}</td>
+                      <td className="py-3.5 px-2.5 text-right font-mono text-[#ededed] font-medium tabular-nums">
                         {r.overall_metrics.mae.toFixed(3)}
                       </td>
-                      <td className="py-3.5 px-2.5 text-right font-mono text-[#5e554a] tabular-nums">
+                      <td className="py-3.5 px-2.5 text-right font-mono text-[#a1a1a6] tabular-nums">
                         {r.overall_metrics.rmse.toFixed(3)}
                       </td>
-                      <td className="py-3.5 px-2.5 text-right font-mono text-[#5e554a] tabular-nums">
+                      <td className="py-3.5 px-2.5 text-right font-mono text-[#a1a1a6] tabular-nums">
                         {(r.overall_metrics.wape * 100).toFixed(2)}%
                       </td>
-                      <td className="py-3.5 px-2.5 text-right font-mono text-[#5e554a] tabular-nums">
+                      <td className="py-3.5 px-2.5 text-right font-mono text-[#a1a1a6] tabular-nums">
                         {r.overall_metrics.mase !== undefined
                           ? r.overall_metrics.mase.toFixed(3)
                           : "—"}
                       </td>
-                      <td className="py-3.5 px-2.5 text-right font-mono text-[#5e554a] tabular-nums">
+                      <td className="py-3.5 px-2.5 text-right font-mono text-[#a1a1a6] tabular-nums">
                         {cov !== undefined ? `${(cov * 100).toFixed(1)}%` : "—"}
                       </td>
-                      <td className="py-3.5 px-2.5 text-right font-mono text-[#5e554a] tabular-nums">
+                      <td className="py-3.5 px-2.5 text-right font-mono text-[#a1a1a6] tabular-nums">
                         {r.operational.train_duration_seconds.toFixed(2)}
                       </td>
-                      <td className="py-3.5 px-2.5 text-right font-mono text-[#5e554a] tabular-nums">
+                      <td className="py-3.5 px-2.5 text-right font-mono text-[#a1a1a6] tabular-nums">
                         {r.operational.infer_p95_ms.toFixed(1)}
                       </td>
                       <td className="py-3.5 pl-2.5 pr-5 text-right font-mono tabular-nums whitespace-nowrap">
                         {r.role_key === "framework" ? (
-                          <span className="text-[#7b7266]">{t.baseRefLabel}</span>
+                          <span className="text-[#85858b]">{t.baseRefLabel}</span>
                         ) : boot && dmP !== undefined ? (
                           <span
                             title={`95% Block-Bootstrap CI: [${boot.ci_low.toFixed(2)}, ${boot.ci_high.toFixed(2)}] km/h`}
                             className={
-                              boot.mean_mae_diff < 0 ? "text-[#15803d]" : "text-[#b91c1c]"
+                              boot.mean_mae_diff < 0 ? "text-[#4cc38a]" : "text-[#e5484d]"
                             }
                           >
                             {boot.mean_mae_diff > 0 ? "+" : ""}
@@ -361,7 +359,7 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                             {dmP < 0.001 ? "p<0.001" : `p=${dmP.toFixed(3)}`})
                           </span>
                         ) : (
-                          <span className="text-[#7b7266]">—</span>
+                          <span className="text-[#85858b]">—</span>
                         )}
                       </td>
                     </tr>
@@ -372,15 +370,15 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
           </div>
         </div>
 
-        {/* Open 3-column metrics glossary — no heavy card boxes */}
+        {/* Open 3-column metrics glossary — zero boxed cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 pt-2">
           {t.metricsGlossary.map((item) => (
-            <div key={item.term} className="border-t border-[rgba(31,27,22,0.12)] pt-3 space-y-1">
+            <div key={item.term} className="border-t border-[rgba(237,237,237,0.09)] pt-3 space-y-1">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[13.5px] font-semibold text-[#1f1b16]">{item.term}</span>
-                <code className="text-[11px] text-[#7b7266]">{item.formula}</code>
+                <span className="text-[13.5px] font-semibold text-[#ededed]">{item.term}</span>
+                <code className="text-[11px] text-[#e5a024]">{item.formula}</code>
               </div>
-              <p className="text-[12.5px] leading-[1.58] text-[#5e554a]">{item.desc}</p>
+              <p className="text-[12.5px] leading-[1.58] text-[#85858b]">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -389,20 +387,20 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
       {/* SECTION 03: PER-SENSOR ACTUAL VS FORECAST INSPECTOR */}
       <section id="tech-forecast" className="space-y-5">
         <div className="space-y-2 max-w-[74ch]">
-          <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.015em] text-[#1f1b16]">
+          <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.015em] text-[#ededed]">
             {t.forecastTitle}
           </h2>
-          <p className="text-[14.5px] leading-[1.65] text-[#5e554a]">{t.forecastIntro}</p>
+          <p className="text-[14.5px] leading-[1.65] text-[#a1a1a6]">{t.forecastIntro}</p>
         </div>
 
         <div className="paper-frame rounded-xl p-5 sm:p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[rgba(31,27,22,0.1)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[rgba(237,237,237,0.08)]">
             <div className="flex flex-wrap items-center gap-3">
               <select
                 aria-label={lang === "id" ? "Pilih sensor" : "Select road sensor"}
                 value={segmentId}
                 onChange={(e) => setSegmentId(e.target.value)}
-                className="focus-ring h-9 px-3 rounded-lg bg-[#f7f4ee] border border-[rgba(31,27,22,0.14)] text-[13px] text-[#1f1b16]"
+                className="focus-ring h-9 px-3 rounded-lg bg-[#141415] border border-[rgba(237,237,237,0.12)] text-[13px] text-[#ededed]"
               >
                 {data.segments.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -411,7 +409,7 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                 ))}
               </select>
 
-              <div className="inline-flex p-0.5 rounded-lg bg-[#efe9df] border border-[rgba(31,27,22,0.1)]">
+              <div className="inline-flex p-0.5 rounded-lg bg-[#141415] border border-[rgba(237,237,237,0.08)]">
                 {[3, 6, 12, 24].map((h) => (
                   <button
                     key={h}
@@ -419,8 +417,8 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                     onClick={() => setHorizon(h)}
                     className={`focus-ring h-7 px-2.5 rounded-md font-mono text-[12px] transition-colors duration-150 cursor-pointer ${
                       horizon === h
-                        ? "bg-[#1f1b16] text-[#fdfbf7] font-medium"
-                        : "text-[#7b7266] hover:text-[#1f1b16]"
+                        ? "bg-[#e5a024] text-[#141415] font-medium"
+                        : "text-[#85858b] hover:text-[#ededed]"
                     }`}
                   >
                     +{h * 5}m
@@ -432,10 +430,10 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
             <div className="flex flex-wrap items-center gap-2 text-[12px]">
               {(
                 [
-                  ["framework", "Framework", "#1b5e8a"],
-                  ["custom", "Custom", "#1f1b16"],
-                  ["hybrid_fusion", "Hybrid Fusion", "#b84314"],
-                  ["hybrid_residual", "Hybrid Residual", "#a62639"],
+                  ["framework", "Framework", "#5ea3c9"],
+                  ["custom", "Custom", "#ededed"],
+                  ["hybrid_fusion", "Hybrid Fusion", "#e5a024"],
+                  ["hybrid_residual", "Hybrid Residual", "#d47276"],
                 ] as const
               ).map(([key, label, color]) => {
                 const on = visibleSeries[key];
@@ -446,13 +444,13 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                     onClick={() => setVisibleSeries((prev) => ({ ...prev, [key]: !prev[key] }))}
                     className={`focus-ring inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border transition-colors duration-150 cursor-pointer ${
                       on
-                        ? "bg-[#efe9df] border-[rgba(31,27,22,0.2)] text-[#1f1b16] font-medium"
-                        : "bg-transparent border-[rgba(31,27,22,0.1)] text-[#7b7266]"
+                        ? "bg-[#232325] border-[rgba(237,237,237,0.16)] text-[#ededed] font-medium"
+                        : "bg-transparent border-[rgba(237,237,237,0.07)] text-[#85858b]"
                     }`}
                   >
                     <span
                       className="w-2.5 h-0.5"
-                      style={{ backgroundColor: on ? color : "#aba297" }}
+                      style={{ backgroundColor: on ? color : "#525258" }}
                     />
                     <span>{label}</span>
                   </button>
@@ -468,7 +466,7 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                     band: e.target.value as "none" | "custom" | "framework",
                   }))
                 }
-                className="focus-ring h-8 px-2.5 rounded-md bg-[#f7f4ee] border border-[rgba(31,27,22,0.14)] text-[12px] text-[#5e554a]"
+                className="focus-ring h-8 px-2.5 rounded-md bg-[#141415] border border-[rgba(237,237,237,0.12)] text-[12px] text-[#a1a1a6]"
               >
                 <option value="framework">{t.bandOptions.framework}</option>
                 <option value="custom">{t.bandOptions.custom}</option>
@@ -479,7 +477,7 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
 
           <ForecastCompareChart points={activeForecastPts} lang={lang} visible={visibleSeries} />
 
-          <div className="pt-4 border-t border-[rgba(31,27,22,0.09)] grid grid-cols-1 md:grid-cols-2 gap-6 text-[13px] leading-[1.65] text-[#5e554a]">
+          <div className="pt-4 border-t border-[rgba(237,237,237,0.07)] grid grid-cols-1 md:grid-cols-2 gap-6 text-[13px] leading-[1.65] text-[#a1a1a6]">
             <p>{t.forecastFootnotes[0]}</p>
             <p>{t.forecastFootnotes[1]}</p>
           </div>
@@ -489,33 +487,33 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
       {/* SECTION 04: ANTI-LEAKAGE, REPRODUCIBILITY & LIMITS */}
       <section id="tech-protocol" className="space-y-8">
         <div className="space-y-2 max-w-[74ch]">
-          <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.015em] text-[#1f1b16]">
+          <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.015em] text-[#ededed]">
             {t.leakageTitle}
           </h2>
-          <p className="text-[14.5px] leading-[1.65] text-[#5e554a]">{t.leakageIntro}</p>
+          <p className="text-[14.5px] leading-[1.65] text-[#a1a1a6]">{t.leakageIntro}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
           {t.leakageItems.map((item) => (
-            <div key={item.title} className="border-t border-[rgba(31,27,22,0.12)] pt-3.5 space-y-1.5">
-              <h3 className="text-[14px] font-semibold text-[#1f1b16]">{item.title}</h3>
-              <p className="text-[13px] leading-[1.62] text-[#5e554a]">{item.body}</p>
+            <div key={item.title} className="border-t border-[rgba(237,237,237,0.09)] pt-3.5 space-y-1.5">
+              <h3 className="text-[14px] font-semibold text-[#ededed]">{item.title}</h3>
+              <p className="text-[13px] leading-[1.62] text-[#a1a1a6]">{item.body}</p>
             </div>
           ))}
         </div>
 
         {/* Repro CLI + Limitations */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2 border-t border-[rgba(31,27,22,0.14)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 border-t border-[rgba(237,237,237,0.1)]">
           <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-[15px] font-semibold text-[#1f1b16]">{t.reproTitle}</h3>
+              <h3 className="text-[15px] font-semibold text-[#ededed]">{t.reproTitle}</h3>
               <button
                 type="button"
                 onClick={handleCopyRepro}
-                className="focus-ring inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md bg-[#efe9df] text-[11.5px] font-mono text-[#5e554a] hover:text-[#1f1b16] transition-colors duration-150 cursor-pointer"
+                className="focus-ring inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md bg-[#232325] text-[11.5px] font-mono text-[#a1a1a6] hover:text-[#ededed] transition-colors duration-150 cursor-pointer"
               >
                 {copied ? (
-                  <Check size={12} strokeWidth={1.75} className="text-[#15803d]" />
+                  <Check size={12} strokeWidth={1.75} className="text-[#4cc38a]" />
                 ) : (
                   <Copy size={12} strokeWidth={1.5} />
                 )}
@@ -530,18 +528,18 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
                 </span>
               </button>
             </div>
-            <p className="text-[13.5px] text-[#5e554a]">{t.reproBody}</p>
-            <pre className="paper-inset rounded-lg p-4 text-[12.5px] leading-[1.75] text-[#1f1b16] overflow-x-auto font-mono">
+            <p className="text-[13.5px] text-[#85858b]">{t.reproBody}</p>
+            <pre className="paper-inset rounded-lg p-4 text-[12.5px] leading-[1.75] text-[#ededed] overflow-x-auto font-mono">
               <code>{REPRO_COMMANDS}</code>
             </pre>
           </div>
 
           <div className="lg:col-span-5 space-y-3">
-            <h3 className="text-[15px] font-semibold text-[#1f1b16]">{t.limitsTitle}</h3>
-            <ol className="divide-y divide-[rgba(31,27,22,0.09)] text-[13.5px] leading-[1.62] text-[#5e554a]">
+            <h3 className="text-[15px] font-semibold text-[#ededed]">{t.limitsTitle}</h3>
+            <ol className="divide-y divide-[rgba(237,237,237,0.07)] text-[13.5px] leading-[1.62] text-[#a1a1a6]">
               {t.limits.map((lim, idx) => (
                 <li key={idx} className="py-3 first:pt-1 flex items-baseline gap-3">
-                  <span className="font-mono text-[11px] text-[#7b7266] shrink-0">0{idx + 1}</span>
+                  <span className="font-mono text-[11px] text-[#85858b] shrink-0">0{idx + 1}</span>
                   <span>{lim}</span>
                 </li>
               ))}
@@ -550,11 +548,11 @@ export function TechnicalMode({ data, lang, onBackToStory }: TechnicalModeProps)
         </div>
 
         {/* Footer Return Bar */}
-        <div className="pt-6 border-t border-[rgba(31,27,22,0.12)] flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#7b7266]">
+        <div className="pt-6 border-t border-[rgba(237,237,237,0.09)] flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#85858b]">
           <button
             type="button"
             onClick={onBackToStory}
-            className="focus-ring inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#fdfbf7] border border-[rgba(31,27,22,0.16)] text-[#1f1b16] hover:bg-[#efe9df] transition-colors duration-150 cursor-pointer"
+            className="focus-ring inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#19191b] border border-[rgba(237,237,237,0.12)] text-[#ededed] hover:bg-[#232325] transition-colors duration-150 cursor-pointer"
           >
             <ArrowLeft size={14} strokeWidth={1.5} />
             <span>{copy.nav.backToStory}</span>

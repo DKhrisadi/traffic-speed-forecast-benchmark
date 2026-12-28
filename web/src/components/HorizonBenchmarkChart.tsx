@@ -44,7 +44,7 @@ export function HorizonBenchmarkChart({
     const built = runs.map((run) => {
       const meta = MODEL_META[run.role_key] ?? {
         shortLabel: run.model_name,
-        color: "#8c8378",
+        color: "#85858b",
         isMainThree: false,
       };
       const pts = sortedH.map((h) => {
@@ -108,14 +108,14 @@ export function HorizonBenchmarkChart({
                 y1={y}
                 x2={width - padR}
                 y2={y}
-                stroke="rgba(31,27,22,0.09)"
+                stroke="rgba(237,237,237,0.07)"
                 strokeWidth={1}
               />
               <text
                 x={padL - 10}
                 y={y + 4}
                 textAnchor="end"
-                fill="#7b7266"
+                fill="#85858b"
                 fontSize="11"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -135,14 +135,14 @@ export function HorizonBenchmarkChart({
                 y1={padT}
                 x2={x}
                 y2={height - padB}
-                stroke={isHovered ? "rgba(184,67,20,0.4)" : "rgba(31,27,22,0.05)"}
+                stroke={isHovered ? "rgba(229,160,36,0.35)" : "rgba(237,237,237,0.04)"}
                 strokeDasharray={isHovered ? "3 3" : undefined}
               />
               <text
                 x={x}
                 y={height - 10}
                 textAnchor="middle"
-                fill={isHovered ? "#1f1b16" : "#7b7266"}
+                fill={isHovered ? "#ededed" : "#85858b"}
                 fontSize="11"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -157,7 +157,7 @@ export function HorizonBenchmarkChart({
             .filter((p) => Number.isFinite(p.v))
             .map((p) => ({ x: xScale(p.minutes), y: yScale(p.v), h: p.h }));
           const isFocused = selectedKey ? selectedKey === run.role_key : meta.isMainThree;
-          const opacity = selectedKey ? (isFocused ? 1 : 0.16) : meta.isMainThree ? 0.96 : 0.65;
+          const opacity = selectedKey ? (isFocused ? 1 : 0.18) : meta.isMainThree ? 0.96 : 0.55;
           const strokeWidth =
             selectedKey === run.role_key
               ? 2.8
@@ -187,7 +187,7 @@ export function HorizonBenchmarkChart({
                   cy={pt.y}
                   r={hoveredStep === pt.h && isFocused ? 5 : meta.isMainThree ? 3.5 : 2.5}
                   fill={meta.color}
-                  stroke="#fdfbf7"
+                  stroke="#19191b"
                   strokeWidth={1.5}
                 />
               ))}
@@ -214,8 +214,8 @@ export function HorizonBenchmarkChart({
       </svg>
 
       {/* Interactive legend */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-[rgba(31,27,22,0.09)]">
-        <span className="font-mono text-[11px] text-[#7b7266]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3 border-t border-[rgba(237,237,237,0.08)]">
+        <span className="font-mono text-[11px] text-[#85858b]">
           Horizon +{activeStep * 5} {minUnit}:
         </span>
         {series.map(({ run, meta }) => {
@@ -228,8 +228,8 @@ export function HorizonBenchmarkChart({
               onClick={() => onSelectKey(isSelected ? null : run.role_key)}
               className={`focus-ring inline-flex items-center gap-2 text-[12px] rounded px-2 py-1 transition-colors duration-150 cursor-pointer ${
                 isSelected
-                  ? "bg-[#efe9df] text-[#1f1b16]"
-                  : "text-[#5e554a] hover:text-[#1f1b16] hover:bg-[#efe9df]/60"
+                  ? "bg-[#232325] text-[#ededed]"
+                  : "text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#232325]/60"
               }`}
             >
               <span
@@ -237,7 +237,7 @@ export function HorizonBenchmarkChart({
                 style={{ backgroundColor: meta.color }}
               />
               <span>{meta.shortLabel}</span>
-              <span className="font-mono text-[#1f1b16] tabular-nums">
+              <span className="font-mono text-[#ededed] tabular-nums">
                 {val !== undefined ? `${formatVal(val)}${unitSuffix}` : "—"}
               </span>
             </button>

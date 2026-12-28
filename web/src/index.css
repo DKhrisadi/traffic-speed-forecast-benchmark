@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #f7f4ee;
-  --bg-paper: #fdfbf7;
-  --bg-raised: #efe9df;
-  --hairline: rgba(31, 27, 22, 0.11);
-  --hairline-strong: rgba(31, 27, 22, 0.2);
-  --text-primary: #1f1b16;
-  --text-secondary: #5e554a;
-  --text-muted: #7b7266;
-  --ink-hybrid: #b84314;
-  --ink-custom: #1f1b16;
-  --ink-framework: #1b5e8a;
-  --ink-residual: #a62639;
-  --positive: #15803d;
-  --negative: #b91c1c;
+  --bg-page: #141415;
+  --bg-paper: #19191b;
+  --bg-raised: #232325;
+  --hairline: rgba(237, 237, 237, 0.09);
+  --hairline-strong: rgba(237, 237, 237, 0.16);
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --ink-hybrid: #e5a024;
+  --ink-custom: #ededed;
+  --ink-framework: #5ea3c9;
+  --ink-residual: #d47276;
+  --positive: #4cc38a;
+  --negative: #e5484d;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -50,12 +50,11 @@
 .paper-frame {
   background-color: var(--bg-paper);
   border: 1px solid var(--hairline);
-  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
 }
 
 .paper-inset {
-  background-color: var(--bg-raised);
-  border: 1px solid rgba(31, 27, 22, 0.08);
+  background-color: #141415;
+  border: 1px solid rgba(237, 237, 237, 0.08);
 }
 
 .focus-ring:focus-visible {
