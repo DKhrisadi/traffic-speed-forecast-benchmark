@@ -101,7 +101,7 @@ export function App() {
             </div>
 
             <a
-              href="https://github.com/DKhrisadi/flowcast"
+              href="https://github.com/DKhrisadi/traffic-speed-forecast-benchmark"
               target="_blank"
               rel="noreferrer"
               className="focus-ring hidden sm:inline-flex items-center gap-1.5 text-[12.5px] text-[#a1a1a6] hover:text-[#ededed] transition-colors duration-150"
