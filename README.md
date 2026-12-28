@@ -2,7 +2,7 @@
 
 > **An open research platform for Indonesian traffic forecasting, lawful data acquisition, and reproducible benchmarking.**
 
-FlowCast investigates how **framework-based**, **custom-built**, and **hybrid** spatio-temporal forecasting systems perform under identical chronological splits, forecast horizons, input information, and evaluation metrics. It combines a provenance-aware real-data pipeline, leakage-tested evaluation, a FastAPI service, and an interactive Streamlit research workbench.
+FlowCast investigates how **framework-based**, **custom-built**, and **hybrid** spatio-temporal forecasting systems perform under identical chronological splits, forecast horizons, input information, and evaluation metrics. It combines a provenance-aware real-data pipeline, leakage-tested evaluation, a FastAPI service, and a custom React + TypeScript research workbench.
 
 ---
 
@@ -60,18 +60,19 @@ uv run python scripts/build_dataset.py --config configs/data/pems_bay.yaml --sna
 uv run python scripts/run_benchmark_suite.py --dataset-version pems_bay_5min_v1 --max-origins 12
 uv run python scripts/export_results.py
 
-# 5. Launch FastAPI service (10 endpoints) and 6-page Streamlit workbench
+# 5. Build custom React + TypeScript UI and start FastAPI (serves API + UI at http://localhost:8000)
+cd web && npm install && npm run build && cd ..
 uv run uvicorn flowcast.api.app:app --reload --port 8000
-uv run streamlit run app/streamlit_app.py
 ```
 
 ## Verification & Quality Gates
 
 ```bash
-uv run ruff check src tests scripts app
-uv run ruff format --check src tests scripts app
+uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
 uv run mypy src
 uv run pytest --cov=flowcast
+cd web && npm run build
 ```
 
 ## Repository Structure
@@ -95,12 +96,11 @@ flowcast/
 │   ├── evaluation/         # MAE/RMSE/WAPE/MASE, Pinball/Coverage, Block Bootstrap CI, Diebold-Mariano, Profiler
 │   ├── experiments/        # Reproducible rolling-origin runner & statistical comparison
 │   ├── tracking/           # Local artifact registry + environment/commit capture
-│   ├── api/                # 10-route FastAPI backend with rate limiting & provenance metadata
-│   └── visualization/      # Plotly builders (matte graphite tokens)
+│   └── api/                # FastAPI backend (10 Blueprint routes + custom UI endpoints)
 ├── scripts/                # CLI pipeline entrypoints
-├── app/streamlit_app.py    # 6-page interactive Streamlit research workbench
+├── web/                    # Custom React 19 + TypeScript + Tailwind v4 + Leaflet workbench
 ├── tests/                  # unit/, data/, leakage/, integration/
-├── docker-compose.yml      # PostgreSQL + PostGIS + optional API/Dashboard services
+├── docker-compose.yml      # PostgreSQL + PostGIS + optional API/Web service
 └── .github/workflows/      # Automated CI (tests.yml, lint.yml)
 ```
 

@@ -15,7 +15,7 @@ services:
       timeout: 5s
       retries: 5
 
-  api:
+  web:
     build: .
     ports:
       - "8000:8000"
@@ -27,16 +27,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-    profiles: ["app"]
-
-  dashboard:
-    build: .
-    command: ["uv", "run", "streamlit", "run", "app/streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
-    ports:
-      - "8501:8501"
-    volumes:
-      - ./data:/app/data
-      - ./artifacts:/app/artifacts
     profiles: ["app"]
 
 volumes:

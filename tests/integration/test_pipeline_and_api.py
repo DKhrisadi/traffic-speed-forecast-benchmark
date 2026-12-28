@@ -186,4 +186,7 @@ def test_experiment_runner_and_fastapi_all_10_routes(tmp_path: Path) -> None:
     assert client.get("/experiments").json()["total"] == 1
     assert client.get(f"/experiments/{exp_id}").status_code == 200
     assert client.get("/benchmarks/latest").json()["count"] == 1
+    assert client.get("/benchmarks/comparisons").status_code == 200
+    assert client.get("/jakarta/overview").status_code == 200
+    assert client.get("/spatial/graph").status_code == 200
     assert client.get("/data-quality/summary").status_code == 200

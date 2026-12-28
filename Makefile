@@ -1,11 +1,11 @@
-.PHONY: sync lint typecheck test test-cov fetch-real collect-once validate build-dataset benchmark api dashboard
+.PHONY: sync lint typecheck test test-cov fetch-real collect-once validate build-dataset benchmark web-install web-build web-dev serve
 
 sync:
 	uv sync --python 3.11 --extra dev --extra framework --extra app
 
 lint:
-	uv run ruff check src tests scripts app
-	uv run ruff format --check src tests scripts app
+	uv run ruff check src tests scripts
+	uv run ruff format --check src tests scripts
 
 typecheck:
 	uv run mypy src
@@ -32,8 +32,14 @@ benchmark:
 	uv run python scripts/run_benchmark_suite.py --dataset-version pems_bay_5min_v1
 	uv run python scripts/export_results.py
 
-api:
-	uv run uvicorn flowcast.api.app:app --reload --port 8000
+web-install:
+	cd web && npm install
 
-dashboard:
-	uv run streamlit run app/streamlit_app.py
+web-build:
+	cd web && npm run build
+
+web-dev:
+	cd web && npm run dev
+
+serve:
+	uv run uvicorn flowcast.api.app:app --reload --port 8000

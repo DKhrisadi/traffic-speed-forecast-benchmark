@@ -51,6 +51,11 @@ artifacts/experiments/*
 *.csv
 !artifacts/benchmarks/latest_benchmark.csv
 
+# Frontend
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+
 # OS / Editors
 .DS_Store
 .vscode/

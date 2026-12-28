@@ -1,4 +1,4 @@
-"""FastAPI service implementing all 10 Blueprint Section 16 endpoints."""
+"""FastAPI service implementing all 10 Blueprint Section 16 routes + custom UI endpoints."""
 
 import json
 import time
@@ -9,7 +9,9 @@ from typing import Any
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from flowcast import __version__
@@ -26,18 +28,12 @@ class HealthResponse(BaseModel):
 
 class SourceSummary(BaseModel):
     source_id: str
+    name: str
     role: str
     license: str
     geography: str
     available_locally: bool
-
-
-class SegmentSummary(BaseModel):
-    road_segment_id: str
-    road_name: str | None = None
-    latitude: float | None = None
-    longitude: float | None = None
-    source_id: str | None = None
+    record_count: int | None = None
 
 
 class PaginatedResponse(BaseModel):
@@ -61,7 +57,7 @@ class ForecastResponse(BaseModel):
 class SimpleRateLimiter:
     """In-memory sliding-window rate limiter per client IP."""
 
-    def __init__(self, max_requests: int = 120, window_seconds: int = 60) -> None:
+    def __init__(self, max_requests: int = 300, window_seconds: int = 60) -> None:
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self._hits: dict[str, deque[float]] = defaultdict(deque)
@@ -80,7 +76,8 @@ class SimpleRateLimiter:
 def create_app(
     data_dir: Path | None = None,
     artifacts_dir: Path | None = None,
-    rate_limit_per_min: int = 120,
+    web_dist_dir: Path | None = None,
+    rate_limit_per_min: int = 300,
 ) -> FastAPI:
     """Create a configured FlowCast FastAPI application."""
     settings = get_settings()
@@ -88,6 +85,9 @@ def create_app(
     base_artifacts = (
         Path(artifacts_dir) if artifacts_dir is not None else Path("artifacts/experiments")
     )
+    benchmarks_dir = base_artifacts.parent / "benchmarks"
+    dist_dir = Path(web_dist_dir) if web_dist_dir is not None else Path("web/dist")
+
     registry = LocalExperimentRegistry(base_artifacts)
     limiter = SimpleRateLimiter(max_requests=rate_limit_per_min, window_seconds=60)
 
@@ -96,9 +96,18 @@ def create_app(
         version=__version__,
         description="Provenance-aware traffic observations, forecasts, benchmarks, and data quality API.",
     )
+    api.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:8000"],
+        allow_credentials=False,
+        allow_methods=["GET"],
+        allow_headers=["*"],
+    )
 
     @api.middleware("http")
     async def _rate_limit_middleware(request: Request, call_next: Any) -> Any:
+        if request.url.path.startswith("/assets"):
+            return await call_next(request)
         client_host = request.client.host if request.client else "unknown"
         if not limiter.allow(client_host):
             return JSONResponse(status_code=429, content={"detail": "Rate limit exceeded."})
@@ -116,6 +125,14 @@ def create_app(
         chosen = parquets[0]
         return (chosen.stem, pd.read_parquet(chosen))
 
+    def _manifest_rows(path: Path) -> int | None:
+        manifest = path.with_suffix(".manifest.json")
+        if manifest.exists():
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and isinstance(data.get("row_count"), int):
+                return int(data["row_count"])
+        return None
+
     @api.get("/health", response_model=HealthResponse)
     def health() -> HealthResponse:
         return HealthResponse(
@@ -128,36 +145,164 @@ def create_app(
     @api.get("/sources", response_model=list[SourceSummary])
     def list_sources() -> list[SourceSummary]:
         raw_dir = base_data / "raw"
+        jkt_seg = raw_dir / "zenodo_jkt_segments.parquet"
+        pems = raw_dir / "pems_bay_raw.parquet"
+        tomtom = raw_dir / "jakarta_tomtom_live.parquet"
+        weather = raw_dir / "jakarta_open_meteo_weather.parquet"
         return [
             SourceSummary(
                 source_id="zenodo_id_traffic_2026",
+                name="Zenodo Jakarta",
                 role="Jakarta spatial segment registry and 8-period congestion baseline",
                 license="CC-BY-4.0 / MIT",
                 geography="Jakarta, Bandung, Semarang (Indonesia)",
-                available_locally=(raw_dir / "zenodo_jkt_segments.parquet").exists(),
+                available_locally=jkt_seg.exists(),
+                record_count=_manifest_rows(jkt_seg),
             ),
             SourceSummary(
                 source_id="pems_bay_zenodo_5146275",
+                name="PEMS-BAY 5m",
                 role="Real 5-minute pipeline validation benchmark (not Indonesian validation)",
                 license="CC-BY-4.0",
                 geography="San Francisco Bay Area (USA)",
-                available_locally=(raw_dir / "pems_bay_raw.parquet").exists(),
-            ),
-            SourceSummary(
-                source_id="tomtom_flow_v4",
-                role="Live prospective Jakarta 5-minute traffic speed collector",
-                license="TomTom Developer Terms (local-only, no raw redistribution)",
-                geography="Jakarta (Indonesia)",
-                available_locally=(raw_dir / "jakarta_tomtom_live.parquet").exists(),
+                available_locally=pems.exists(),
+                record_count=_manifest_rows(pems),
             ),
             SourceSummary(
                 source_id="open_meteo",
+                name="Open-Meteo",
                 role="Jakarta hourly weather observations and forecasts",
                 license="CC-BY-4.0 non-commercial",
                 geography="Jakarta (Indonesia)",
-                available_locally=(raw_dir / "jakarta_open_meteo_weather.parquet").exists(),
+                available_locally=weather.exists(),
+                record_count=_manifest_rows(weather),
+            ),
+            SourceSummary(
+                source_id="tomtom_flow_v4",
+                name="TomTom Flow v4",
+                role="Live prospective Jakarta 5-minute traffic speed collector",
+                license="TomTom Developer Terms (local-only)",
+                geography="Jakarta (Indonesia)",
+                available_locally=tomtom.exists(),
+                record_count=_manifest_rows(tomtom),
             ),
         ]
+
+    @api.get("/jakarta/overview")
+    def jakarta_overview(
+        period: str = Query(default="evening_peak"),
+        limit: int = Query(default=450, ge=20, le=2000),
+    ) -> dict[str, Any]:
+        raw_dir = base_data / "raw"
+        periods_path = raw_dir / "zenodo_jkt_periods.parquet"
+        weather_path = raw_dir / "jakarta_open_meteo_weather.parquet"
+        if not periods_path.exists():
+            return {"available": False, "periods": [], "segments": [], "weather": []}
+
+        df = pd.read_parquet(periods_path)
+        period_stats = (
+            df.groupby("period")["jam_factor_mean"]
+            .agg(["count", "mean", "std", "max"])
+            .reset_index()
+            .to_dict(orient="records")
+        )
+        sub = df.loc[df["period"] == period].copy()
+        if sub.empty:
+            sub = df.loc[df["period"] == "evening_peak"].copy()
+
+        # Take top congested segments + deterministic spatial subsample across all of Jakarta
+        top_df = sub.sort_values("jam_factor_mean", ascending=False).head(min(120, limit // 2))
+        rest_df = sub.drop(index=top_df.index)
+        remaining = max(0, limit - len(top_df))
+        if remaining > 0 and len(rest_df) > 0:
+            step = max(1, len(rest_df) // remaining)
+            sampled_rest = rest_df.iloc[::step].head(remaining)
+            combined = pd.concat([top_df, sampled_rest], ignore_index=True)
+        else:
+            combined = top_df.reset_index(drop=True)
+
+        cols = [
+            "road_segment_id",
+            "zenodo_fid",
+            "latitude",
+            "longitude",
+            "jam_factor_mean",
+            "jam_factor_std",
+            "jam_factor_count",
+            "jam_factor_max",
+        ]
+        bottlenecks = top_df[cols].head(15).to_dict(orient="records")
+
+        weather_rows: list[dict[str, Any]] = []
+        if weather_path.exists():
+            wdf = pd.read_parquet(weather_path).sort_values("observed_at").head(24).copy()
+            wdf["observed_at"] = pd.to_datetime(wdf["observed_at"], utc=True).dt.strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            )
+            weather_rows = wdf[
+                [
+                    "observed_at",
+                    "temperature_2m_c",
+                    "rain_mm",
+                    "precipitation_mm",
+                    "wind_speed_10m_kmh",
+                ]
+            ].to_dict(orient="records")
+
+        return {
+            "available": True,
+            "source_id": "zenodo_id_traffic_2026",
+            "doi": "10.5281/zenodo.18650760",
+            "selected_period": period,
+            "total_segments": int(sub["road_segment_id"].nunique()),
+            "mean_jam_factor": round(float(sub["jam_factor_mean"].mean()), 3),
+            "p95_jam_factor": round(float(sub["jam_factor_mean"].quantile(0.95)), 3),
+            "max_jam_factor": round(float(sub["jam_factor_mean"].max()), 3),
+            "period_summary": period_stats,
+            "bottlenecks": bottlenecks,
+            "segments": combined[cols].to_dict(orient="records"),
+            "weather": weather_rows,
+        }
+
+    @api.get("/spatial/graph")
+    def spatial_graph() -> dict[str, Any]:
+        dataset_version, df = _load_latest_dataset()
+        edges_path = base_data / "processed" / f"{dataset_version}_edges.parquet"
+        if df.empty or not edges_path.exists():
+            return {"dataset_version": dataset_version, "nodes": [], "edges": []}
+
+        latest = (
+            df.sort_values("observed_at")
+            .groupby("road_segment_id", as_index=False)
+            .tail(1)
+            .reset_index(drop=True)
+        )
+        mean_speed = df.groupby("road_segment_id")["speed_kmh"].mean().to_dict()
+        nodes = [
+            {
+                "road_segment_id": str(row.road_segment_id),
+                "road_name": str(getattr(row, "road_name", row.road_segment_id)),
+                "latitude": float(row.latitude),
+                "longitude": float(row.longitude),
+                "latest_speed_kmh": round(float(row.speed_kmh), 2),
+                "mean_speed_kmh": round(
+                    float(mean_speed.get(str(row.road_segment_id), row.speed_kmh)), 2
+                ),
+            }
+            for row in latest.itertuples(index=False)
+            if pd.notna(getattr(row, "latitude", None))
+            and pd.notna(getattr(row, "longitude", None))
+        ]
+        edges_df = pd.read_parquet(edges_path)
+        edges = edges_df.to_dict(orient="records")
+        return {"dataset_version": dataset_version, "nodes": nodes, "edges": edges}
+
+    @api.get("/benchmarks/comparisons")
+    def benchmark_comparisons() -> dict[str, Any]:
+        comp_path = benchmarks_dir / "statistical_comparisons.json"
+        if not comp_path.exists():
+            return {"comparisons": []}
+        return {"comparisons": json.loads(comp_path.read_text(encoding="utf-8"))}
 
     @api.get("/segments", response_model=PaginatedResponse)
     def list_segments(
@@ -252,17 +397,17 @@ def create_app(
         preds = pd.read_parquet(preds_path)
         sub = preds.loc[
             (preds["road_segment_id"] == segment_id) & (preds["horizon_steps"] == horizon_steps)
-        ].sort_values("origin_at", ascending=False)
+        ].sort_values("target_at", ascending=True)
         if sub.empty:
             raise HTTPException(
                 status_code=404,
                 detail=f"No forecast for segment {segment_id} at horizon_steps={horizon_steps}",
             )
 
-        latest_origin = pd.to_datetime(sub["origin_at"].iloc[0], utc=True).strftime(
+        latest_origin = pd.to_datetime(sub["origin_at"].iloc[-1], utc=True).strftime(
             "%Y-%m-%dT%H:%M:%SZ"
         )
-        records = sub.head(24).copy()
+        records = sub.copy()
         for col in ("origin_at", "target_at"):
             records[col] = pd.to_datetime(records[col], utc=True).dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -295,7 +440,8 @@ def create_app(
         offset: int = Query(default=0, ge=0),
     ) -> PaginatedResponse:
         runs = sorted(
-            registry.list_runs(), key=lambda r: str(r.get("created_at", "")), reverse=True
+            registry.list_runs(),
+            key=lambda r: float(r.get("overall_metrics", {}).get("mae", 1e9)),
         )
         return PaginatedResponse(
             total=len(runs),
@@ -317,8 +463,11 @@ def create_app(
     def latest_benchmarks() -> dict[str, Any]:
         runs = registry.list_runs()
         ordered = sorted(runs, key=lambda r: float(r.get("overall_metrics", {}).get("mae", 1e9)))
+        dataset_version, _ = _load_latest_dataset()
         return {
             "count": len(ordered),
+            "dataset_version": dataset_version,
+            "git_commit": get_git_commit(),
             "generated_at": datetime.now(UTC).isoformat(),
             "benchmarks": ordered,
         }
@@ -331,6 +480,16 @@ def create_app(
         )
         loaded = [json.loads(p.read_text(encoding="utf-8")) for p in reports]
         return {"count": len(loaded), "reports": loaded}
+
+    # Serve custom React/Vite production bundle if built under web/dist
+    if dist_dir.exists() and (dist_dir / "index.html").exists():
+        assets_dir = dist_dir / "assets"
+        if assets_dir.exists():
+            api.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+        @api.get("/", include_in_schema=False)
+        def serve_index() -> FileResponse:
+            return FileResponse(dist_dir / "index.html")
 
     return api
 
