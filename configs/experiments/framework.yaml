@@ -1,0 +1,30 @@
+experiment:
+  name: pems_bay_framework_statsforecast
+  seed: 42
+  target: speed_kmh
+  frequency: 5min
+  horizons: [3, 6, 12, 24]
+  lookback_steps: 72
+
+data:
+  dataset_version: pems_bay_5min_v1
+  timestamp_column: observed_at
+  entity_column: road_segment_id
+
+validation:
+  strategy: rolling_origin
+  train_window: expanding
+  tuning_split: validation_only
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+model:
+  group: framework
+  family: statsforecast_auto_theta
+  parameters:
+    season_length_steps: 12
+
+tracking:
+  enabled: true
+  mlflow_experiment: flowcast_benchmark

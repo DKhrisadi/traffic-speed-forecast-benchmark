@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use FlowCast in research, please cite it using the metadata below."
+title: "FlowCast: Indonesian Road Traffic Data Acquisition, Forecasting, and Benchmarking Platform"
+type: software
+authors:
+  - alias: DKhrisadi
+    name: Khris
+    email: daff42246@gmail.com
+license: MIT
+repository-code: "https://github.com/DKhrisadi/flowcast"
+keywords:
+  - traffic-forecasting
+  - time-series
+  - spatio-temporal
+  - traffic-prediction
+  - indonesia
+  - jakarta
+  - benchmarking
+  - data-engineering

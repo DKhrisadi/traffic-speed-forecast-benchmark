@@ -1,0 +1,24 @@
+city: Bay Area (PEMS-BAY Pipeline Benchmark Only)
+timezone: America/Los_Angeles
+bbox:
+  west: -122.40
+  south: 37.10
+  east: -121.60
+  north: 37.65
+
+sources:
+  - source_id: pems_bay_zenodo_5146275
+    enabled: true
+    kind: pems_bay
+    record_id: "5146275"
+    cadence_minutes: 5
+    path: data/external/PEMS-BAY.csv
+
+segments: []
+
+validation:
+  min_speed_kmh: 0.0
+  max_plausible_speed_kmh: 160.0
+  max_staleness_seconds: 900
+  expected_cadence_seconds: 300
+  cadence_tolerance_seconds: 60

@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Captured HTTP/browser artifacts (never commit)
+*.har
+*.cookie
+cookies.txt
+captures/
+dead_letter/
+
+# Local databases & tracking
+*.db
+*.sqlite
+*.sqlite3
+mlruns/
+
+# Data files (never commit large or restricted raw provider datasets)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+artifacts/experiments/*
+!artifacts/experiments/.gitkeep
+*.parquet
+*.gpkg
+*.zip
+*.csv
+!artifacts/benchmarks/latest_benchmark.csv
+
+# OS / Editors
+.DS_Store
+.vscode/
+.idea/

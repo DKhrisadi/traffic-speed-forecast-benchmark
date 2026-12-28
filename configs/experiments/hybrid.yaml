@@ -1,0 +1,32 @@
+experiment:
+  name: pems_bay_hybrid_residual
+  seed: 42
+  target: speed_kmh
+  frequency: 5min
+  horizons: [3, 6, 12, 24]
+  lookback_steps: 72
+
+data:
+  dataset_version: pems_bay_5min_v1
+  timestamp_column: observed_at
+  entity_column: road_segment_id
+
+validation:
+  strategy: rolling_origin
+  train_window: expanding
+  tuning_split: validation_only
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+model:
+  group: hybrid
+  family: residual_correction
+  parameters:
+    base_family: historical_mean
+    n_estimators: 160
+    learning_rate: 0.04
+
+tracking:
+  enabled: true
+  mlflow_experiment: flowcast_benchmark

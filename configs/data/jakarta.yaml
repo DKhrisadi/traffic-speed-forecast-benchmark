@@ -1,0 +1,99 @@
+city: Jakarta
+timezone: Asia/Jakarta
+bbox:
+  west: 106.604
+  south: -6.410
+  east: 107.110
+  north: -6.091
+
+sources:
+  - source_id: zenodo_id_traffic_2026
+    enabled: true
+    kind: zenodo_gpkg
+    record_id: "18650760"
+    city_code: jkt
+    path: data/external/zenodo_data.zip
+
+  - source_id: tomtom_flow_v4
+    enabled: true
+    kind: tomtom_flow
+    cadence_minutes: 5
+    daily_quota_limit: 2400
+
+  - source_id: here_traffic_v7
+    enabled: false
+    kind: here_traffic
+    cadence_minutes: 15
+    daily_quota_limit: 1000
+
+  - source_id: open_meteo
+    enabled: true
+    kind: open_meteo
+    cadence_minutes: 60
+
+# 8 real high-congestion Central/South Jakarta segments extracted directly from
+# Zenodo evening_peak_jkt.gpkg (10.5281/zenodo.18650760).
+# 8 segments x 288 slots/day (5-min cadence) = 2,304 TomTom requests/day (< 2,500 free limit).
+segments:
+  - road_segment_id: jkt_fid_8709
+    road_name: Central Jakarta Corridor (Zenodo FID 8709)
+    latitude: -6.19323
+    longitude: 106.81520
+    zenodo_fid: 8709
+    corridor: Tanah Abang - Thamrin
+
+  - road_segment_id: jkt_fid_8664
+    road_name: Central Jakarta Corridor (Zenodo FID 8664)
+    latitude: -6.20380
+    longitude: 106.80530
+    zenodo_fid: 8664
+    corridor: Pejompongan - Sudirman
+
+  - road_segment_id: jkt_fid_4550
+    road_name: Central Jakarta Corridor (Zenodo FID 4550)
+    latitude: -6.19449
+    longitude: 106.82060
+    zenodo_fid: 4550
+    corridor: Thamrin - Kebon Kacang
+
+  - road_segment_id: jkt_fid_8216
+    road_name: South Jakarta Corridor (Zenodo FID 8216)
+    latitude: -6.22584
+    longitude: 106.81063
+    zenodo_fid: 8216
+    corridor: SCBD - Senopati
+
+  - road_segment_id: jkt_fid_4987
+    road_name: South Jakarta Corridor (Zenodo FID 4987)
+    latitude: -6.22231
+    longitude: 106.82087
+    zenodo_fid: 4987
+    corridor: Semanggi - Kuningan
+
+  - road_segment_id: jkt_fid_7731
+    road_name: South Jakarta Corridor (Zenodo FID 7731)
+    latitude: -6.24133
+    longitude: 106.84473
+    zenodo_fid: 7731
+    corridor: Pancoran - MT Haryono
+
+  - road_segment_id: jkt_fid_7448
+    road_name: Central Jakarta Corridor (Zenodo FID 7448)
+    latitude: -6.19766
+    longitude: 106.82280
+    zenodo_fid: 7448
+    corridor: Bundaran HI - Menteng
+
+  - road_segment_id: jkt_fid_5001
+    road_name: Central Jakarta Corridor (Zenodo FID 5001)
+    latitude: -6.20314
+    longitude: 106.84198
+    zenodo_fid: 5001
+    corridor: Manggarai - Matraman
+
+validation:
+  min_speed_kmh: 0.0
+  max_plausible_speed_kmh: 160.0
+  max_staleness_seconds: 900
+  expected_cadence_seconds: 300
+  cadence_tolerance_seconds: 60

@@ -1,0 +1,24 @@
+city: Los Angeles (METR-LA Pipeline Benchmark Only)
+timezone: America/Los_Angeles
+bbox:
+  west: -118.67
+  south: 33.70
+  east: -118.15
+  north: 34.34
+
+sources:
+  - source_id: metr_la_zenodo_5146275
+    enabled: true
+    kind: file
+    record_id: "5146275"
+    cadence_minutes: 5
+    path: data/external/METR-LA.csv
+
+segments: []
+
+validation:
+  min_speed_kmh: 0.0
+  max_plausible_speed_kmh: 160.0
+  max_staleness_seconds: 900
+  expected_cadence_seconds: 300
+  cadence_tolerance_seconds: 60
